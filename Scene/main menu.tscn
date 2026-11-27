@@ -1,9 +1,20 @@
 [gd_scene format=3 uid="uid://cbvonxbd7hdsc"]
 
 [ext_resource type="Texture2D" uid="uid://c0ftuiu64patu" path="res://Assets/TARjZT.jpg" id="1_nag3b"]
-[ext_resource type="Texture2D" uid="uid://clf2xfr4gnnuq" path="res://Assets/Code_Generated_Image (2).png" id="2_anw5y"]
+[ext_resource type="Texture2D" uid="uid://ckivx2waakvs0" path="res://Assets/Button01.png" id="2_anw5y"]
 [ext_resource type="Script" uid="uid://cybnawfvh6jxt" path="res://Script/button.gd" id="3_40rnk"]
 [ext_resource type="FontFile" uid="uid://btv1hcopvectr" path="res://Assets/PixelifySans-Regular.ttf" id="3_anw5y"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ql73s"]
+texture = ExtResource("2_anw5y")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_v0s4m"]
+texture = ExtResource("2_anw5y")
+modulate_color = Color(0.4630682, 0.4630682, 0.463068, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_oeq8l"]
+texture = ExtResource("2_anw5y")
+modulate_color = Color(0.5963672, 0.59636724, 0.59636706, 1)
 
 [node name="Control" type="Control" unique_id=1813949164]
 layout_mode = 3
@@ -18,31 +29,31 @@ position = Vector2(574.99994, 322)
 scale = Vector2(0.5605469, 0.3173828)
 texture = ExtResource("1_nag3b")
 
-[node name="TextureButton" type="TextureButton" parent="." unique_id=1883400369]
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -170.99997
-offset_top = -242.0
-offset_right = 785.0
-offset_bottom = 94.0
-grow_horizontal = 2
-grow_vertical = 0
-scale = Vector2(0.372037, 0.40661168)
-texture_normal = ExtResource("2_anw5y")
+[node name="Button" type="Button" parent="." unique_id=37320884]
+layout_mode = 0
+offset_left = 395.0
+offset_top = 450.0
+offset_right = 775.0
+offset_bottom = 548.0
+theme_override_colors/font_color = Color(0.36308503, 0.43704382, 0.49656916, 1)
+theme_override_colors/font_pressed_color = Color(0.2728913, 0.59968615, 0.5955337, 1)
+theme_override_colors/font_hover_color = Color(0.34785354, 0.627889, 0.84613425, 1)
+theme_override_fonts/font = ExtResource("3_anw5y")
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxTexture_ql73s")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_v0s4m")
+theme_override_styles/hover = SubResource("StyleBoxTexture_oeq8l")
+text = "Play"
 script = ExtResource("3_40rnk")
 target_scene = "uid://cvtrjxudwnvlf"
 
 [node name="Label" type="Label" parent="." unique_id=601256172]
 layout_mode = 0
 offset_left = 220.0
-offset_top = 85.0
+offset_top = 66.0
 offset_right = 972.0
-offset_bottom = 222.0
-theme_override_colors/font_color = Color(0.5986705, 0, 0.15565023, 1)
+offset_bottom = 203.0
+theme_override_colors/font_color = Color(0.31371766, 0.5807845, 0.55852926, 1)
 theme_override_fonts/font = ExtResource("3_anw5y")
 theme_override_font_sizes/font_size = 100
 text = "Astral Express"

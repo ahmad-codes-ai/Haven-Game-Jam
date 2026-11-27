@@ -4,12 +4,14 @@
 [ext_resource type="Texture2D" uid="uid://0ljchdxda6wk" path="res://Assets/world_tileset.png" id="2_yqjtg"]
 [ext_resource type="Texture2D" uid="uid://ttbp52w4vadc" path="res://Assets/SpaceStation_Tileset.png" id="3_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://b45uypghsrwja" path="res://Scene/main charac.tscn" id="4_03iqk"]
+[ext_resource type="Script" uid="uid://bi2i2po3a0ana" path="res://Script/camera_2d.gd" id="5_0ka5k"]
 [ext_resource type="PackedScene" uid="uid://p5dxy53ilr8p" path="res://Scene/enemy1.tscn" id="5_ihreq"]
 [ext_resource type="PackedScene" uid="uid://b2mp382omfppi" path="res://Scene/enemy2.tscn" id="6_thj8p"]
 [ext_resource type="PackedScene" uid="uid://bwh3u84nnuerq" path="res://Scene/enemy3.tscn" id="7_h8jt7"]
 [ext_resource type="PackedScene" uid="uid://cg14pbbk4h2i2" path="res://Scene/death zone.tscn" id="8_sagxc"]
 [ext_resource type="PackedScene" uid="uid://b2p3gn74vfjw" path="res://Scene/enemy4.tscn" id="9_8f6ah"]
 [ext_resource type="Script" uid="uid://2xy5bcqiue0r" path="res://Script/portal.gd" id="10_twwsd"]
+[ext_resource type="PackedScene" uid="uid://b6xqxjfsmri15" path="res://Scene/pause.tscn" id="11_c6b8m"]
 
 [sub_resource type="ImageTexture" id="ImageTexture_lbhrr"]
 
@@ -337,10 +339,11 @@ sources/1 = SubResource("TileSetAtlasSource_c6b8m")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ql73s"]
 
 [node name="Game" type="Node2D" unique_id=983408969]
+position = Vector2(-298, -4)
 
 [node name="8BitPixelArtNightSkyGameSpaceLandscapeVector2" type="Sprite2D" parent="." unique_id=509133497]
-position = Vector2(64.99999, 15.500001)
-scale = Vector2(0.20833333, 0.228125)
+position = Vector2(68, 19)
+scale = Vector2(0.21822916, 0.24270834)
 texture = ExtResource("1_lbhrr")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=488507758]
@@ -354,20 +357,21 @@ tile_set = SubResource("TileSet_k56px")
 format = 2
 layer_0/tile_data = PackedInt32Array(327672, 262145, 3, 393208, 262145, 3, 393209, 262145, 3, 393210, 393217, 2, 393211, 393217, 2, 393212, 262145, 3, 393213, 262145, 3, 393214, 393217, 2, 393215, 393217, 2, 327680, 262145, 3, 327681, 262145, 3, 327682, 393217, 2, 327683, 393217, 2, 327684, 262145, 3, 327685, 262145, 3, 327686, 393217, 2, 327687, 393217, 2, 327688, 262145, 3, 327689, 262145, 3, 327690, 393217, 2, 327691, 393217, 2, 327692, 262145, 3, 327693, 262145, 3, 262157, 262145, 3, 131065, 262145, 3, 196601, 262145, 3, 131084, 262145, 3, 65548, 262145, 3, 196602, 65537, 2, 196603, 65537, 2, 196604, 65537, 2, 196605, 65537, 2, 131080, 65537, 2, 131081, 65537, 2, 131082, 65537, 2, 131083, 65537, 2, 262143, 655361, 6, 196608, 655361, 6, 196613, 655361, 6, 196614, 655361, 6, -65542, 1, 3, -6, 1, 7, -131061, 65537, 3, -65525, 327681, 7, -5, 393217, 7, -4, 458753, 7, -65527, 393217, 7, -65526, 458753, 7, -65529, 393217, 7, -65528, 458753, 7, -3, 393217, 7, -2, 458753, 7, 65536, 458753, 2, 65537, 524289, 2, 65538, 458753, 2, 65539, 524289, 2, 65540, 458753, 2, 65541, 524289, 2, -262142, 1, 1, -327678, 1, 0, -327677, 65537, 0, -262141, 65537, 1, -327676, 131073, 0, -262140, 131073, 1, -196608, 196609, 3, -196607, 131073, 3, -196606, 196609, 3, -196605, 131073, 3, -196604, 196609, 3, -196603, 131073, 3, -196602, 196609, 3)
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1625333094]
-position = Vector2(70, 44)
-zoom = Vector2(3.2, 3.2)
-limit_left = -10000004
-limit_top = -9999987
-limit_right = 9999996
-limit_bottom = 113
-
 [node name="main charac" parent="." unique_id=2113342608 instance=ExtResource("4_03iqk")]
 position = Vector2(-1, 93)
-speed = 150.0
+speed = 100.0
 jump_velocity = -270.0
-death_menu_path = "uid://dj1s60w7fkefr"
 shoot_delay = 0.3
+
+[node name="Camera2D" type="Camera2D" parent="main charac" unique_id=1625333094]
+position = Vector2(71, -49)
+scale = Vector2(0.8, 0.8)
+zoom = Vector2(5, 5)
+limit_left = -431
+limit_top = -99
+limit_right = -34
+limit_bottom = 121
+script = ExtResource("5_0ka5k")
 
 [node name="enemy 1" parent="." unique_id=713681290 instance=ExtResource("5_ihreq")]
 position = Vector2(-62, 27)
@@ -379,17 +383,25 @@ ray_distance = 40.0
 [node name="enemy2" parent="." unique_id=694153191 instance=ExtResource("6_thj8p")]
 position = Vector2(219, 80)
 bullet_speed = 150.0
-ray_distance = 200.0
+ray_distance = 100.0
+lose_sight_distance = 110.0
 fire_cooldown = 2.0
 facing_direction = -1
 
 [node name="enemy2-1" parent="." unique_id=1504898550 instance=ExtResource("6_thj8p")]
-position = Vector2(105, 17)
+position = Vector2(68, 17)
 scale = Vector2(0.9, 0.9)
 bullet_speed = 140.0
 ray_distance = 70.0
 fire_cooldown = 3.0
 facing_direction = -1
+
+[node name="enemy2-2" parent="." unique_id=435371177 instance=ExtResource("6_thj8p")]
+position = Vector2(85, 17)
+scale = Vector2(0.9, 0.9)
+bullet_speed = 140.0
+ray_distance = 70.0
+fire_cooldown = 3.0
 
 [node name="enemy3" parent="." unique_id=1968063297 instance=ExtResource("7_h8jt7")]
 position = Vector2(-28.999998, -11.000001)
@@ -420,10 +432,12 @@ position = Vector2(1, 3)
 shape = SubResource("RectangleShape2D_ql73s")
 
 [node name="enemy6" parent="." unique_id=751905687 instance=ExtResource("7_h8jt7")]
-position = Vector2(72, 84)
+position = Vector2(209, 37.000008)
 facing_direction = -1
 move_speed = 70.0
 jump_trigger_distance = 80.0
 jump_horizontal_speed = 200.0
 jump_vertical_velocity = -140.0
 ray_distance = 60.0
+
+[node name="CanvasLayer" parent="." unique_id=1308007154 instance=ExtResource("11_c6b8m")]

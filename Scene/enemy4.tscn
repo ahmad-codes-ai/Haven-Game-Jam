@@ -4,28 +4,28 @@
 [ext_resource type="Texture2D" uid="uid://1tlfp1caanrp" path="res://Assets/enemy4.png" id="1_xhj7k"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ql73s"]
-size = Vector2(16, 13.75)
+size = Vector2(14, 12.875)
 
 [node name="enemy4" type="CharacterBody2D" unique_id=1694631858]
 script = ExtResource("1_ru6gd")
 metadata/_edit_horizontal_guides_ = [-13.0]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=556836908]
-position = Vector2(3.9999998, 3.25)
-scale = Vector2(1.8000001, 1.9285713)
+position = Vector2(2.5000002, 2.75)
+scale = Vector2(1.5000001, 1.7857141)
 texture = ExtResource("1_xhj7k")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1532208998]
-position = Vector2(3, 3.125)
+position = Vector2(3, 2.5625)
 shape = SubResource("RectangleShape2D_ql73s")
 
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=1418646123]
-position = Vector2(12, 10)
-target_position = Vector2(-4, 30)
+position = Vector2(11, 12)
+target_position = Vector2(-7, 32)
 
 [node name="RayCast2D6" type="RayCast2D" parent="RayCast2D" unique_id=1885707236]
 position = Vector2(-8, -6)
-target_position = Vector2(52, 0)
+target_position = Vector2(60, 3)
 
 [node name="RayCast2D2" type="RayCast2D" parent="RayCast2D" unique_id=1429079179]
 position = Vector2(-6, -9)

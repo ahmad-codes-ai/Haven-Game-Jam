@@ -13,6 +13,12 @@ extends CharacterBody2D
 @export var reload_time: float = 1.2
 @export var auto_reload: bool = true
 @export var shoot_delay: float = 0.2
+@export var right_drop_y: float = 4.0
+@export var left_shift_x: float = -6.0
+@export var muzzle_aim_y_scale: float = 8.0
+
+@export_group("Pause Menu")
+@export var pause_menu_scene: PackedScene
 
 @onready var sprite: AnimatedSprite2D = $Sprite2D
 @onready var muzzle: Marker2D = $GunMuzzle
@@ -31,14 +37,21 @@ var is_playing_action: bool = false
 var invincible_timer: float = 0.0
 var facing_direction: int = 1
 var muzzle_offset_x: float
+var base_muzzle_y: float
+var pause_menu_instance: Node = null
 
 func _ready() -> void:
 	add_to_group("player")
 	health = max_health
 	current_bullets = max_bullets
 	muzzle_offset_x = absf(muzzle.position.x)
+	base_muzzle_y = muzzle.position.y
 	update_health_ui()
 	update_ammo_ui()
+
+	if pause_menu_scene != null:
+		pause_menu_instance = pause_menu_scene.instantiate()
+		get_tree().current_scene.call_deferred("add_child", pause_menu_instance)
 
 	ScoreManager.score_changed.connect(_on_score_changed)
 	_on_score_changed(ScoreManager.score)
@@ -52,7 +65,7 @@ func _ready() -> void:
 	sprite.play("idle")
 
 func _physics_process(delta: float) -> void:
-	if is_dead:
+	if get_tree().paused or is_dead:
 		return
 
 	if invincible_timer > 0.0:
@@ -68,7 +81,7 @@ func _physics_process(delta: float) -> void:
 		velocity.y = jump_velocity
 
 	var direction: float = Input.get_axis("left", "right")
-	
+
 	if direction != 0.0:
 		velocity.x = direction * speed
 		facing_direction = int(signf(direction))
@@ -86,6 +99,14 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 	update_movement_animation(direction)
+
+func _update_muzzle_for_aim(aim_dir: Vector2) -> void:
+	var aim_side: float = signf(aim_dir.x)
+	if aim_side != 0.0:
+		facing_direction = int(aim_side)
+		sprite.flip_h = (facing_direction < 0)
+		muzzle.position.x = muzzle_offset_x * facing_direction
+	muzzle.position.y = base_muzzle_y + (aim_dir.y * muzzle_aim_y_scale)
 
 func update_movement_animation(direction: float) -> void:
 	if is_dead or is_playing_action:
@@ -134,7 +155,7 @@ func go_to_death_menu() -> void:
 	get_tree().call_deferred("change_scene_to_file", death_menu_path)
 
 func shoot() -> void:
-	if bullet_scene == null or is_reloading or is_firing_delay or is_dead:
+	if get_tree().paused or bullet_scene == null or is_reloading or is_firing_delay or is_dead:
 		return
 
 	if current_bullets <= 0:
@@ -144,12 +165,9 @@ func shoot() -> void:
 
 	is_firing_delay = true
 
-	var mouse_pos: Vector2 = get_global_mouse_position()
-	var aim_side: float = signf(mouse_pos.x - global_position.x)
-	if aim_side != 0.0:
-		facing_direction = int(aim_side)
-		sprite.flip_h = (facing_direction < 0)
-		muzzle.position.x = muzzle_offset_x * facing_direction
+	var aim_vec: Vector2 = get_global_mouse_position() - muzzle.global_position
+	var aim_direction: Vector2 = aim_vec.normalized() if aim_vec != Vector2.ZERO else Vector2(float(facing_direction), 0.0)
+	_update_muzzle_for_aim(aim_direction)
 
 	is_playing_action = true
 	sprite.frame = 0
@@ -168,13 +186,22 @@ func shoot() -> void:
 	if shoot_sound != null:
 		shoot_sound.play()
 
-	var fire_mouse_pos: Vector2 = get_global_mouse_position()
-	var aim_direction: Vector2 = (fire_mouse_pos - muzzle.global_position).normalized()
+	aim_vec = get_global_mouse_position() - muzzle.global_position
+	if aim_vec != Vector2.ZERO:
+		aim_direction = aim_vec.normalized()
+	_update_muzzle_for_aim(aim_direction)
+
+	var spawn_pos: Vector2 = muzzle.global_position
+	if facing_direction > 0:
+		spawn_pos.y += right_drop_y
+	else:
+		spawn_pos.x += left_shift_x
 
 	var bullet: Area2D = bullet_scene.instantiate()
-	bullet.global_position = muzzle.global_position
-	bullet.direction = aim_direction
 	get_tree().current_scene.add_child(bullet)
+	bullet.global_position = spawn_pos
+	bullet.direction = aim_direction
+	bullet.shooter = self
 
 	is_firing_delay = false
 

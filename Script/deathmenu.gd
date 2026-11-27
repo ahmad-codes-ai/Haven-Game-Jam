@@ -1,6 +1,6 @@
 extends Control
-@export var final_score_label: Label
+
+@onready var total_score_label: Label = $Totalscore
 
 func _ready() -> void:
-	if final_score_label != null:
-		final_score_label.text = "Total Score: %d" % ScoreManager.score
+	total_score_label.text = "Total Score: %d" % ScoreManager.score

@@ -5,11 +5,13 @@
 [ext_resource type="Texture2D" uid="uid://ttbp52w4vadc" path="res://Assets/SpaceStation_Tileset.png" id="4_5swrt"]
 [ext_resource type="PackedScene" uid="uid://b45uypghsrwja" path="res://Scene/main charac.tscn" id="4_kkqvx"]
 [ext_resource type="Script" uid="uid://2xy5bcqiue0r" path="res://Script/portal.gd" id="5_4djgy"]
+[ext_resource type="Script" uid="uid://bi2i2po3a0ana" path="res://Script/camera_2d.gd" id="5_ollcn"]
 [ext_resource type="PackedScene" uid="uid://cg14pbbk4h2i2" path="res://Scene/death zone.tscn" id="6_wwvhg"]
 [ext_resource type="PackedScene" uid="uid://p5dxy53ilr8p" path="res://Scene/enemy1.tscn" id="7_7uxcy"]
 [ext_resource type="PackedScene" uid="uid://b2mp382omfppi" path="res://Scene/enemy2.tscn" id="8_ol703"]
 [ext_resource type="PackedScene" uid="uid://bwh3u84nnuerq" path="res://Scene/enemy3.tscn" id="9_juvko"]
 [ext_resource type="PackedScene" uid="uid://b2p3gn74vfjw" path="res://Scene/enemy4.tscn" id="10_oxf4p"]
+[ext_resource type="PackedScene" uid="uid://b6xqxjfsmri15" path="res://Scene/pause.tscn" id="11_qnd2i"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mo5db"]
 texture = ExtResource("3_3hbg1")
@@ -337,19 +339,12 @@ sources/1 = SubResource("TileSetAtlasSource_ew235")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wwvhg"]
 
 [node name="Game 2" type="Node2D" unique_id=1797657174]
+position = Vector2(-554, -27)
 
 [node name="Background" type="Sprite2D" parent="." unique_id=301292297]
 position = Vector2(7, 122)
 scale = Vector2(1.8244445, 1)
 texture = ExtResource("1_h2xay")
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1293864790]
-position = Vector2(8, 119)
-zoom = Vector2(1.6, 1.6)
-limit_left = -9998566
-limit_top = -9999924
-limit_right = 10001434
-limit_bottom = 363
 
 [node name="TileMap" type="TileMap" parent="." unique_id=439992089]
 position = Vector2(-191, 264)
@@ -364,9 +359,20 @@ texture = SubResource("ImageTexture_wp5od")
 [node name="main charac" parent="." unique_id=2113342608 instance=ExtResource("4_kkqvx")]
 position = Vector2(-175, 282)
 scale = Vector2(1.1, 1.1)
-speed = 150.0
+speed = 130.0
+jump_velocity = -350.0
 death_menu_path = "uid://cbvonxbd7hdsc"
 shoot_delay = 0.3
+
+[node name="Camera2D" type="Camera2D" parent="main charac" unique_id=11890582]
+position = Vector2(71, -49)
+scale = Vector2(0.8, 0.8)
+zoom = Vector2(4, 4)
+limit_left = -916
+limit_top = -111
+limit_right = -144
+limit_bottom = 301
+script = ExtResource("5_ollcn")
 
 [node name="portal" type="Area2D" parent="." unique_id=120190611]
 position = Vector2(76, -47)
@@ -443,3 +449,5 @@ facing_direction = -1
 [node name="enemy7" parent="." unique_id=241943106 instance=ExtResource("10_oxf4p")]
 position = Vector2(258, 38)
 fly_speed = 80.0
+
+[node name="CanvasLayer" parent="." unique_id=1308007154 instance=ExtResource("11_qnd2i")]

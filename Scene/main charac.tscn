@@ -2,8 +2,10 @@
 
 [ext_resource type="Script" uid="uid://cchdnc2opo407" path="res://Script/main_charac.gd" id="1_t7x12"]
 [ext_resource type="PackedScene" uid="uid://cua8135xrd35j" path="res://Scene/bullet.tscn" id="2_p1wqr"]
+[ext_resource type="PackedScene" uid="uid://b6xqxjfsmri15" path="res://Scene/pause.tscn" id="3_61bp3"]
 [ext_resource type="Texture2D" uid="uid://c1bsqw31bv37s" path="res://Assets/SpaceStation_Character_Sheet.png" id="3_p1wqr"]
 [ext_resource type="AudioStream" uid="uid://dmtbh33fn2mk2" path="res://Assets/laser3 - Copy.ogg" id="4_42s6t"]
+[ext_resource type="FontFile" uid="uid://btv1hcopvectr" path="res://Assets/PixelifySans-Regular.ttf" id="6_xftfx"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_p1wqr"]
 atlas = ExtResource("3_p1wqr")
@@ -240,8 +242,12 @@ animations = [{
 size = Vector2(10, 14)
 
 [node name="main charac" type="CharacterBody2D" unique_id=2113342608]
+position = Vector2(15, 5)
 script = ExtResource("1_t7x12")
+death_menu_path = "uid://dj1s60w7fkefr"
 bullet_scene = ExtResource("2_p1wqr")
+muzzle_aim_y_scale = 20.0
+pause_menu_scene = ExtResource("3_61bp3")
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1250138460]
 position = Vector2(-13.25, -9.25)
@@ -257,7 +263,7 @@ position = Vector2(-13, -9)
 shape = SubResource("RectangleShape2D_ql73s")
 
 [node name="GunMuzzle" type="Marker2D" parent="." unique_id=2146359285]
-position = Vector2(-8, -13)
+position = Vector2(-10, -13)
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1283924613]
 
@@ -282,3 +288,13 @@ offset_bottom = 103.0
 
 [node name="ShootSound" type="AudioStreamPlayer" parent="." unique_id=5731042]
 stream = ExtResource("4_42s6t")
+
+[node name="Label" type="Label" parent="." unique_id=1322961403]
+offset_left = 287.0
+offset_top = 577.0
+offset_right = 1243.0
+offset_bottom = 663.0
+theme_override_colors/font_color = Color(0.3096429, 0.6378774, 0.61895406, 1)
+theme_override_fonts/font = ExtResource("6_xftfx")
+theme_override_font_sizes/font_size = 64
+text = "Created by Umer,Ahmad,Hanan."

@@ -2,25 +2,50 @@ extends Area2D
 
 @export var damage: int = 1
 @export var speed: float = 700.0
+@export var bounce_enabled: bool = true
 @export var bounce_speed: float = 450.0
+@export var max_bounces: int = 1
+@export var lifetime: float = 15.0
 
-var direction: Variant = Vector2.RIGHT
+@onready var sprite: Sprite2D = $Sprite2D
+
+var direction: Vector2 = Vector2.RIGHT:
+	set(value):
+		direction = value.normalized() if value != Vector2.ZERO else Vector2.RIGHT
+		_update_visual_orientation()
+
 var is_enemy_bullet: bool = false
+var bounce_count: int = 0
 var has_bounced: bool = false
+var shooter: Node2D = null
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
-	$VisibleOnScreenNotifier2D.screen_exited.connect(queue_free)
-	if direction is int or direction is float:
-		direction = Vector2(signf(float(direction)), 0.0)
-	else:
-		direction = (direction as Vector2).normalized()
-	rotation = (direction as Vector2).angle()
+	_update_visual_orientation()
+	get_tree().create_timer(lifetime).timeout.connect(queue_free)
 
 func _physics_process(delta: float) -> void:
-	position += (direction as Vector2) * speed * delta
+	position += direction * speed * delta
+
+func _update_visual_orientation() -> void:
+	if sprite == null:
+		sprite = get_node_or_null("Sprite2D")
+	if sprite == null:
+		return
+
+	if absf(direction.y) < 0.05:
+		rotation = 0.0
+		sprite.flip_h = direction.x < 0.0
+		sprite.flip_v = false
+	else:
+		rotation = direction.angle()
+		sprite.flip_h = false
+		sprite.flip_v = direction.x < 0.0
 
 func _on_body_entered(body: Node2D) -> void:
+	if body == shooter and not has_bounced:
+		return
+
 	if body.is_in_group("enemy"):
 		if is_enemy_bullet and not has_bounced:
 			return
@@ -28,39 +53,48 @@ func _on_body_entered(body: Node2D) -> void:
 			body.take_damage(damage)
 		else:
 			body.queue_free()
-		bounce_off_surface(body)
+		_try_bounce(body)
 	elif body is CharacterBody2D:
 		if is_enemy_bullet or has_bounced:
 			if body.has_method("take_damage"):
 				body.take_damage(damage)
 			queue_free()
-		else:
-			return
 	else:
-		bounce_off_surface(body)
+		_try_bounce(body)
 
-func bounce_off_surface(body: Node2D) -> void:
-	if has_bounced:
+func _try_bounce(body: Node2D) -> void:
+	if not bounce_enabled or bounce_count >= max_bounces:
 		queue_free()
 		return
+
+	bounce_count += 1
 	has_bounced = true
 	is_enemy_bullet = true
 	speed = bounce_speed
 
-	var dir_vec: Vector2 = direction as Vector2
 	var space_state: PhysicsDirectSpaceState2D = get_world_2d().direct_space_state
 	var query: PhysicsRayQueryParameters2D = PhysicsRayQueryParameters2D.create(
-		global_position - dir_vec * 20.0,
-		global_position + dir_vec * 20.0
+		global_position - direction * 24.0,
+		global_position + direction * 24.0
 	)
+	query.collision_mask = collision_mask
 	query.exclude = [self]
+	if is_instance_valid(shooter):
+		query.exclude.append(shooter)
+
 	var hit: Dictionary = space_state.intersect_ray(query)
+	var next_dir: Vector2 = direction
+
 	if hit.has("normal") and (hit["normal"] as Vector2) != Vector2.ZERO:
-		direction = dir_vec.bounce(hit["normal"] as Vector2).normalized()
+		next_dir = direction.bounce((hit["normal"] as Vector2).normalized()).normalized()
 	elif is_instance_valid(body):
 		var fallback_normal: Vector2 = (global_position - body.global_position).normalized()
-		direction = dir_vec.bounce(fallback_normal).normalized()
+		if fallback_normal != Vector2.ZERO:
+			next_dir = direction.bounce(fallback_normal).normalized()
+		else:
+			next_dir = -direction
 	else:
-		direction = -dir_vec
-	rotation = (direction as Vector2).angle()
-	position += (direction as Vector2) * 12.0
+		next_dir = -direction
+
+	direction = next_dir
+	position += direction * 12.0

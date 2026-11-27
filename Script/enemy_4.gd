@@ -1,5 +1,6 @@
 extends CharacterBody2D
 
+@export var max_health: int = 2
 @export var damage: int = 1
 @export var score_value: int = 200
 @export_group("Roaming Area")
@@ -8,6 +9,11 @@ extends CharacterBody2D
 @export var roam_speed: float = 100.0
 @export_group("Chasing")
 @export var fly_speed: float = 220.0
+@export var lose_sight_distance: float = 500.0
+@export_group("Hit Flash")
+@export var flash_color: Color = Color(0.45, 0.45, 0.45, 1.0)
+@export var flash_duration: float = 0.12
+
 @onready var sprite: Sprite2D = $Sprite2D
 
 var start_position: Vector2
@@ -16,9 +22,12 @@ var raycasts: Array[RayCast2D] = []
 var is_chasing: bool = false
 var target_player: Node2D = null
 var facing_dir: int = 1
+var health: int
+var _flash_tween: Tween
 
 func _ready() -> void:
 	add_to_group("enemy")
+	health = max_health
 	start_position = global_position
 
 	for node in find_children("*", "RayCast2D", true, false):
@@ -27,9 +36,24 @@ func _ready() -> void:
 
 	pick_new_roam_target()
 
-func take_damage(_amount: int = 1) -> void:
-	ScoreManager.add_score(score_value)
-	queue_free()
+func take_damage(amount: int = 1) -> void:
+	health -= amount
+	_flash_grey()
+	if health <= 0:
+		ScoreManager.add_score(score_value)
+		queue_free()
+
+func _flash_grey() -> void:
+	if _flash_tween and _flash_tween.is_valid():
+		_flash_tween.kill()
+	sprite.modulate = flash_color
+	_flash_tween = create_tween()
+	_flash_tween.tween_property(sprite, "modulate", Color.WHITE, flash_duration)
+
+func _forget_target() -> void:
+	is_chasing = false
+	target_player = null
+	pick_new_roam_target()
 
 func _physics_process(_delta: float) -> void:
 	if not is_chasing:
@@ -40,6 +64,11 @@ func _physics_process(_delta: float) -> void:
 					is_chasing = true
 					target_player = collider as Node2D
 					break
+
+	if is_chasing:
+		if not is_instance_valid(target_player) or global_position.distance_to(target_player.global_position) > lose_sight_distance:
+			_forget_target()
+
 	if is_chasing and is_instance_valid(target_player):
 		var dir: Vector2 = (target_player.global_position - global_position).normalized()
 		velocity = dir * fly_speed

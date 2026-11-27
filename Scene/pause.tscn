@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://b6xqxjfsmri15"]
+
+[ext_resource type="Script" uid="uid://dpciqc8klpl57" path="res://Script/pause.gd" id="1_5ck2b"]
+[ext_resource type="FontFile" uid="uid://btv1hcopvectr" path="res://Assets/PixelifySans-Regular.ttf" id="1_m0flw"]
+[ext_resource type="Texture2D" uid="uid://ckivx2waakvs0" path="res://Assets/Button01.png" id="2_5ck2b"]
+[ext_resource type="Script" uid="uid://cybnawfvh6jxt" path="res://Script/button.gd" id="3_vrqn2"]
+[ext_resource type="Script" uid="uid://dfxiuxtdoxpnp" path="res://Script/continuebutton.gd" id="4_5ck2b"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_aeq42"]
+texture = ExtResource("2_5ck2b")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ve5n4"]
+texture = ExtResource("2_5ck2b")
+modulate_color = Color(0.4630682, 0.4630682, 0.463068, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dq4rh"]
+texture = ExtResource("2_5ck2b")
+modulate_color = Color(0.5963672, 0.59636724, 0.59636706, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vrqn2"]
+texture = ExtResource("2_5ck2b")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2rem7"]
+texture = ExtResource("2_5ck2b")
+modulate_color = Color(0.4630682, 0.4630682, 0.463068, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_epfc8"]
+texture = ExtResource("2_5ck2b")
+modulate_color = Color(0.5963672, 0.59636724, 0.59636706, 1)
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=1308007154]
+script = ExtResource("1_5ck2b")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=67089761]
+offset_right = 1285.0
+offset_bottom = 770.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="." unique_id=1374621251]
+offset_left = 296.0
+offset_top = 71.0
+offset_right = 884.0
+offset_bottom = 191.0
+theme_override_fonts/font = ExtResource("1_m0flw")
+theme_override_font_sizes/font_size = 100
+text = "Pause Menu"
+
+[node name="Button" type="Button" parent="." unique_id=1791025511]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -179.0
+offset_top = 44.0
+offset_right = 181.0
+offset_bottom = 139.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.36308503, 0.43704382, 0.49656916, 1)
+theme_override_colors/font_pressed_color = Color(0.2728913, 0.59968615, 0.5955337, 1)
+theme_override_colors/font_hover_color = Color(0.34785354, 0.627889, 0.84613425, 1)
+theme_override_fonts/font = ExtResource("1_m0flw")
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxTexture_aeq42")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ve5n4")
+theme_override_styles/hover = SubResource("StyleBoxTexture_dq4rh")
+text = "Continue"
+script = ExtResource("4_5ck2b")
+
+[node name="Button2" type="Button" parent="." unique_id=1424911745]
+offset_left = 398.0
+offset_top = 481.0
+offset_right = 761.0
+offset_bottom = 577.0
+theme_override_colors/font_color = Color(0.36308503, 0.43704382, 0.49656916, 1)
+theme_override_colors/font_pressed_color = Color(0.2728913, 0.59968615, 0.5955337, 1)
+theme_override_colors/font_hover_color = Color(0.34785354, 0.627889, 0.84613425, 1)
+theme_override_fonts/font = ExtResource("1_m0flw")
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxTexture_vrqn2")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_2rem7")
+theme_override_styles/hover = SubResource("StyleBoxTexture_epfc8")
+text = "Main Menu"
+script = ExtResource("3_vrqn2")
+target_scene = "uid://cbvonxbd7hdsc"

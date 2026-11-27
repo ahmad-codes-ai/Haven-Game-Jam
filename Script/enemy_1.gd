@@ -6,6 +6,11 @@ extends CharacterBody2D
 @export var score_value: int = 100
 @export var chase_speed: float = 200.0
 @export var ray_distance: float = 300.0
+@export var lose_sight_distance: float = 450.0
+@export var deadzone_x: float = 12.0
+@export var flash_color: Color = Color(0.45, 0.45, 0.45, 1.0)
+@export var flash_duration: float = 0.12
+
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var raycast: RayCast2D = $RayCast2D
 @onready var hitbox: Area2D = $Hitbox
@@ -14,6 +19,7 @@ var gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity")
 var health: int
 var is_chasing: bool = false
 var target_player: Node2D = null
+var _flash_tween: Tween
 
 func _ready() -> void:
 	add_to_group("enemy")
@@ -24,26 +30,47 @@ func _ready() -> void:
 
 func take_damage(amount: int = 1) -> void:
 	health -= amount
+	_flash_grey()
 	if health <= 0:
 		ScoreManager.add_score(score_value)
 		queue_free()
 
+func _flash_grey() -> void:
+	if _flash_tween and _flash_tween.is_valid():
+		_flash_tween.kill()
+	sprite.modulate = flash_color
+	_flash_tween = create_tween()
+	_flash_tween.tween_property(sprite, "modulate", Color.WHITE, flash_duration)
+
+func _forget_target() -> void:
+	is_chasing = false
+	target_player = null
+
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y += gravity * delta
+
 	if raycast.is_colliding():
 		var collider: Object = raycast.get_collider()
 		if collider is CharacterBody2D and not collider.is_in_group("enemy"):
 			is_chasing = true
 			target_player = collider as Node2D
+
+	if is_chasing:
+		if not is_instance_valid(target_player) or global_position.distance_to(target_player.global_position) > lose_sight_distance:
+			_forget_target()
+
 	if is_chasing and is_instance_valid(target_player):
-		var direction: float = signf(target_player.global_position.x - global_position.x)
-		if direction != 0.0:
+		var dx: float = target_player.global_position.x - global_position.x
+		if absf(dx) > deadzone_x:
+			var direction: float = signf(dx)
 			velocity.x = direction * chase_speed
 			sprite.flip_h = (direction < 0.0)
 			raycast.target_position.x = ray_distance * direction
+		else:
+			velocity.x = move_toward(velocity.x, 0.0, chase_speed)
 	else:
-		velocity.x = 0.0
+		velocity.x = move_toward(velocity.x, 0.0, chase_speed)
 
 	move_and_slide()
 

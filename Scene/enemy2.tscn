@@ -8,6 +8,7 @@
 size = Vector2(15.25, 20.5)
 
 [node name="enemy2" type="CharacterBody2D" unique_id=694153191]
+position = Vector2(1, -13)
 script = ExtResource("1_4w621")
 bullet_scene = ExtResource("2_fkhb3")
 bullet_speed = 250.0
@@ -23,7 +24,7 @@ shape = SubResource("RectangleShape2D_v2o78")
 
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=1205627203]
 position = Vector2(0, 2)
-target_position = Vector2(97, 0)
+target_position = Vector2(87, 0)
 
 [node name="GunMuzzle" type="Marker2D" parent="." unique_id=1795331522]
-position = Vector2(7, 0)
+position = Vector2(7, 3)

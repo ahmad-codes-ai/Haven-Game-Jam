@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://c5j1378l3i45c"]
 
+[ext_resource type="Script" uid="uid://5qack6dlnc4i" path="res://script/win.gd" id="1_ibe3g"]
 [ext_resource type="Texture2D" uid="uid://cubc33o1lfo37" path="res://Assets/10.webp" id="1_uw1tq"]
 [ext_resource type="Texture2D" uid="uid://5uw5pu7ro6hu" path="res://Assets/Congrats.png" id="2_jycx4"]
 [ext_resource type="FontFile" uid="uid://btv1hcopvectr" path="res://Assets/PixelifySans-Regular.ttf" id="2_kgfqc"]
@@ -12,6 +13,7 @@ offset_right = 0.21582031
 offset_bottom = 0.15997314
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_ibe3g")
 
 [node name="10" type="Sprite2D" parent="." unique_id=2131511868]
 position = Vector2(711.00006, 428)
@@ -37,3 +39,13 @@ texture = ExtResource("2_jycx4")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=301357117]
 position = Vector2(706, 423)
 zoom = Vector2(0.8, 0.8)
+
+[node name="Totalscore" type="Label" parent="." unique_id=1227946256]
+layout_mode = 0
+offset_left = 281.0
+offset_top = 485.0
+offset_right = 1237.0
+offset_bottom = 571.0
+theme_override_colors/font_color = Color(0.3096429, 0.6378774, 0.61895406, 1)
+theme_override_fonts/font = ExtResource("2_kgfqc")
+theme_override_font_sizes/font_size = 64
