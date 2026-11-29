@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://crymnokqpfomw"
-path="res://.godot/imported/Code_Generated_Image.png-dc5f19b89c1356a25257fa79e9b797bd.ctex"
+uid="uid://cjiwruteqenmj"
+path="res://.godot/imported/spikes.png-78fb6c5b7c62c5e94301b5874d7a443e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Code_Generated_Image.png"
-dest_files=["res://.godot/imported/Code_Generated_Image.png-dc5f19b89c1356a25257fa79e9b797bd.ctex"]
+source_file="res://Assets/spikes.png"
+dest_files=["res://.godot/imported/spikes.png-78fb6c5b7c62c5e94301b5874d7a443e.ctex"]
 
 [params]
 

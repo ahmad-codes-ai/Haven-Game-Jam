@@ -1,7 +1,16 @@
 [gd_scene format=3 uid="uid://bsohwlfwqcapn"]
 
+[ext_resource type="Texture2D" uid="uid://u67q01g5ivts" path="res://Assets/moving platform.png" id="1_8pveg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xu31s"]
+size = Vector2(54, 15)
+
 [node name="AnimatableBody2D" type="AnimatableBody2D" unique_id=761229671]
+position = Vector2(-24, 44)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1419858385]
+scale = Vector2(0.24090907, 0.22058827)
+texture = ExtResource("1_8pveg")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1380235364]
+shape = SubResource("RectangleShape2D_xu31s")

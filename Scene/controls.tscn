@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://bphttbmtcrrvb"]
+
+[ext_resource type="FontFile" uid="uid://btv1hcopvectr" path="res://Assets/PixelifySans-Regular.ttf" id="1_5rkpi"]
+[ext_resource type="Texture2D" uid="uid://ckivx2waakvs0" path="res://Assets/Button01.png" id="2_jjn7a"]
+[ext_resource type="Script" uid="uid://cybnawfvh6jxt" path="res://Script/button.gd" id="3_dtyak"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ubbcb"]
+texture = ExtResource("2_jjn7a")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_88i3c"]
+texture = ExtResource("2_jjn7a")
+modulate_color = Color(0.4630682, 0.4630682, 0.463068, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6l3ex"]
+texture = ExtResource("2_jjn7a")
+modulate_color = Color(0.5963672, 0.59636724, 0.59636706, 1)
+
+[node name="Control" type="Control" unique_id=348539179]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1034440936]
+layout_mode = 0
+offset_right = 1149.0
+offset_bottom = 645.0
+color = Color(0, 0, 0, 1)
+
+[node name="Button2" type="Button" parent="." unique_id=942157734]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 15.0
+offset_right = 222.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(0.36308503, 0.43704382, 0.49656916, 1)
+theme_override_colors/font_pressed_color = Color(0.2728913, 0.59968615, 0.5955337, 1)
+theme_override_colors/font_hover_color = Color(0.34785354, 0.627889, 0.84613425, 1)
+theme_override_fonts/font = ExtResource("1_5rkpi")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxTexture_ubbcb")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_88i3c")
+theme_override_styles/hover = SubResource("StyleBoxTexture_6l3ex")
+text = "Main Menu"
+script = ExtResource("3_dtyak")
+target_scene = "uid://cbvonxbd7hdsc"
+
+[node name="Label" type="Label" parent="." unique_id=1718051715]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -148.0
+offset_top = 17.0
+offset_right = 129.0
+offset_bottom = 105.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.5052914, 0.4816718, 0.8441736, 1)
+theme_override_fonts/font = ExtResource("1_5rkpi")
+theme_override_font_sizes/font_size = 64
+text = "Controls"
+
+[node name="Label2" type="Label" parent="." unique_id=1025812546]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -497.5
+offset_top = -187.0
+offset_right = 497.5
+offset_bottom = 297.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.5416212, 0.6105947, 0.75084144, 1)
+theme_override_fonts/font = ExtResource("1_5rkpi")
+text = "THE PRINCESS IS WAITING FOR YOU...
+She awaits at the end of your journey — whether she welcomes you with open arms or turns you away depends entirely on your score. Prove your worth in battle, and remember: the princess has no respect for those who take shortcuts!
+
+CONTROLS
+Move Left / Right  -  A / D  or  Left / Right Arrows
+Jump               -  Space / W / Up Arrow
+Aim & Shoot        -  Point anywhere with your Mouse + Left Click
+Pause              -  P/Esc
+
+RULES OF SURVIVAL
+- Shoot Wherever You Aim: Your bullets fly straight toward your cursor — line up your shots carefully.
+- Beware of Ricochets: Bullets bounce off walls and surfaces, and they can bounce right back to hit you!
+- Hunt Every Enemy: Defeat as many enemies as possible on your climb. Every enemy type rewards a different amount of points, so wipe them all out to build a worthy score.
+- Watch Your Ammo: Bullets are limited. Grab ammo pickups along the way whenever you run dry.
+- Reach the Portal at the Top: Fight your way upward through each stage and step into the portal at the summit to advance — no shortcuts!"
+autowrap_mode = 3

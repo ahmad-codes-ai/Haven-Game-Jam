@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://cg14pbbk4h2i2" path="res://Scene/death zone.tscn" id="6_6sp1n"]
 [ext_resource type="FontFile" uid="uid://btv1hcopvectr" path="res://Assets/PixelifySans-Regular.ttf" id="7_2yrvb"]
 [ext_resource type="Script" uid="uid://2xy5bcqiue0r" path="res://Script/portal.gd" id="10_s525j"]
+[ext_resource type="Script" uid="uid://o5p57teqcoj8" path="res://Script/winning text.gd" id="11_ko2an"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6sp1n"]
 texture = ExtResource("2_hs7fk")
@@ -403,3 +404,14 @@ next_level_path = "uid://c5j1378l3i45c"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="portal" unique_id=53588484]
 position = Vector2(746, 381)
 shape = SubResource("RectangleShape2D_ko2an")
+
+[node name="Label" type="Label" parent="." unique_id=1125989389]
+layout_mode = 0
+offset_left = 506.0
+offset_top = 296.0
+offset_right = 767.0
+offset_bottom = 373.0
+theme_override_colors/font_color = Color(0.5985906, 0.36355904, 0.7490496, 1)
+theme_override_fonts/font = ExtResource("7_2yrvb")
+theme_override_font_sizes/font_size = 32
+script = ExtResource("11_ko2an")

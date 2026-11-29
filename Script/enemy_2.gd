@@ -11,6 +11,7 @@ extends CharacterBody2D
 @export_enum("Right:1", "Left:-1") var facing_direction: int = 1
 @export var flash_color: Color = Color(0.45, 0.45, 0.45, 1.0)
 @export var flash_duration: float = 0.12
+@export var shoot_sound: AudioStream
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var raycast: RayCast2D = $RayCast2D
@@ -22,11 +23,14 @@ var shoot_timer: float = 0.0
 var has_seen_player: bool = false
 var target_player: Node2D = null
 var _flash_tween: Tween
+var _shoot_player: AudioStreamPlayer2D
 
 func _ready() -> void:
 	add_to_group("enemy")
 	health = max_health
 	_apply_facing()
+	_shoot_player = AudioStreamPlayer2D.new()
+	add_child(_shoot_player)
 
 func _apply_facing() -> void:
 	sprite.flip_h = (facing_direction < 0)
@@ -84,3 +88,7 @@ func shoot() -> void:
 	bullet.damage = damage
 	bullet.is_enemy_bullet = true
 	bullet.shooter = self
+
+	if shoot_sound:
+		_shoot_player.stream = shoot_sound
+		_shoot_player.play()

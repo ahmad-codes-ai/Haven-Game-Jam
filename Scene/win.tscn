@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c5j1378l3i45c"]
 
-[ext_resource type="Script" uid="uid://5qack6dlnc4i" path="res://script/win.gd" id="1_ibe3g"]
+[ext_resource type="Script" uid="uid://5qack6dlnc4i" path="res://Script/win.gd" id="1_ibe3g"]
 [ext_resource type="Texture2D" uid="uid://cubc33o1lfo37" path="res://Assets/10.webp" id="1_uw1tq"]
 [ext_resource type="Texture2D" uid="uid://5uw5pu7ro6hu" path="res://Assets/Congrats.png" id="2_jycx4"]
 [ext_resource type="FontFile" uid="uid://btv1hcopvectr" path="res://Assets/PixelifySans-Regular.ttf" id="2_kgfqc"]

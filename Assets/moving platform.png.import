@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cdhhy53v2q4mj"
-path="res://.godot/imported/slime_green.png-280c2fef4848dc806f36a37f6e169ce0.ctex"
+uid="uid://u67q01g5ivts"
+path="res://.godot/imported/moving platform.png-8d4e7e337baab5c8b9b05591c7fde33d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/slime_green.png"
-dest_files=["res://.godot/imported/slime_green.png-280c2fef4848dc806f36a37f6e169ce0.ctex"]
+source_file="res://Assets/moving platform.png"
+dest_files=["res://.godot/imported/moving platform.png-8d4e7e337baab5c8b9b05591c7fde33d.ctex"]
 
 [params]
 

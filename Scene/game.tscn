@@ -1,10 +1,9 @@
-[gd_scene format=3 uid="uid://cvtrjxudwnvlf"]
+[gd_scene format=3 uid="uid://d2uj3766mm7g8"]
 
 [ext_resource type="Texture2D" uid="uid://ee3uflaay58o" path="res://Assets/8bit-pixel-art-night-sky-game-space-landscape-vector.jpg" id="1_lbhrr"]
 [ext_resource type="Texture2D" uid="uid://0ljchdxda6wk" path="res://Assets/world_tileset.png" id="2_yqjtg"]
 [ext_resource type="Texture2D" uid="uid://ttbp52w4vadc" path="res://Assets/SpaceStation_Tileset.png" id="3_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://b45uypghsrwja" path="res://Scene/main charac.tscn" id="4_03iqk"]
-[ext_resource type="Script" uid="uid://bi2i2po3a0ana" path="res://Script/camera_2d.gd" id="5_0ka5k"]
 [ext_resource type="PackedScene" uid="uid://p5dxy53ilr8p" path="res://Scene/enemy1.tscn" id="5_ihreq"]
 [ext_resource type="PackedScene" uid="uid://b2mp382omfppi" path="res://Scene/enemy2.tscn" id="6_thj8p"]
 [ext_resource type="PackedScene" uid="uid://bwh3u84nnuerq" path="res://Scene/enemy3.tscn" id="7_h8jt7"]
@@ -363,16 +362,6 @@ speed = 100.0
 jump_velocity = -270.0
 shoot_delay = 0.3
 
-[node name="Camera2D" type="Camera2D" parent="main charac" unique_id=1625333094]
-position = Vector2(71, -49)
-scale = Vector2(0.8, 0.8)
-zoom = Vector2(5, 5)
-limit_left = -431
-limit_top = -99
-limit_right = -34
-limit_bottom = 121
-script = ExtResource("5_0ka5k")
-
 [node name="enemy 1" parent="." unique_id=713681290 instance=ExtResource("5_ihreq")]
 position = Vector2(-62, 27)
 facing_direction = 1
@@ -441,3 +430,12 @@ jump_vertical_velocity = -140.0
 ray_distance = 60.0
 
 [node name="CanvasLayer" parent="." unique_id=1308007154 instance=ExtResource("11_c6b8m")]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1625333094]
+position = Vector2(70, 44)
+scale = Vector2(0.8, 0.8)
+zoom = Vector2(3, 3)
+limit_left = -431
+limit_top = -99
+limit_right = -34
+limit_bottom = 121

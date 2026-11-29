@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://2tpa73yailtd"]
+
+[ext_resource type="Script" uid="uid://bol7ajjrec1ad" path="res://script/portal2.gd" id="1_6jj1j"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ql73s"]
+size = Vector2(14, 11)
+
+[node name="Area2D" type="Area2D" unique_id=1570088258]
+script = ExtResource("1_6jj1j")
+target_scene_path = "uid://5naxmwaschmr"
+point_cost = 500
+custom_spawn_position = Vector2(232, -13)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1935078187]
+position = Vector2(-3, -4.5)
+shape = SubResource("RectangleShape2D_ql73s")

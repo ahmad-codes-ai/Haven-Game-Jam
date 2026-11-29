@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bdtypw6d0g0py"]
+
+[ext_resource type="Texture2D" uid="uid://dvedcdjxd0rvs" path="res://Assets/2D Pickups v6.2 spritesheet.png" id="1_6qbxj"]
+[ext_resource type="Script" uid="uid://wqobvo7tg8qn" path="res://Script/ammopickup.gd" id="1_sah1o"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ql73s"]
+size = Vector2(10, 10)
+
+[node name="Area2D" type="Area2D" unique_id=354091128]
+script = ExtResource("1_sah1o")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=761509300]
+position = Vector2(5, 7)
+scale = Vector2(0.5, 0.4761905)
+texture = ExtResource("1_6qbxj")
+region_enabled = true
+region_rect = Rect2(37.648228, 37.20156, 20.71973, 21.870827)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1683686308]
+position = Vector2(5, 7)
+shape = SubResource("RectangleShape2D_ql73s")

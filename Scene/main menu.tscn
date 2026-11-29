@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://cbvonxbd7hdsc"]
 
+[ext_resource type="Script" uid="uid://drimyj326nxu8" path="res://Script/main_menu.gd" id="1_ed37n"]
 [ext_resource type="Texture2D" uid="uid://c0ftuiu64patu" path="res://Assets/TARjZT.jpg" id="1_nag3b"]
 [ext_resource type="Texture2D" uid="uid://ckivx2waakvs0" path="res://Assets/Button01.png" id="2_anw5y"]
 [ext_resource type="Script" uid="uid://cybnawfvh6jxt" path="res://Script/button.gd" id="3_40rnk"]
@@ -23,6 +24,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_ed37n")
 
 [node name="TaRjZt" type="Sprite2D" parent="." unique_id=1688293754]
 position = Vector2(574.99994, 322)
@@ -32,9 +34,9 @@ texture = ExtResource("1_nag3b")
 [node name="Button" type="Button" parent="." unique_id=37320884]
 layout_mode = 0
 offset_left = 395.0
-offset_top = 450.0
+offset_top = 343.0
 offset_right = 775.0
-offset_bottom = 548.0
+offset_bottom = 441.0
 theme_override_colors/font_color = Color(0.36308503, 0.43704382, 0.49656916, 1)
 theme_override_colors/font_pressed_color = Color(0.2728913, 0.59968615, 0.5955337, 1)
 theme_override_colors/font_hover_color = Color(0.34785354, 0.627889, 0.84613425, 1)
@@ -57,3 +59,47 @@ theme_override_colors/font_color = Color(0.31371766, 0.5807845, 0.55852926, 1)
 theme_override_fonts/font = ExtResource("3_anw5y")
 theme_override_font_sizes/font_size = 100
 text = "Astral Express"
+
+[node name="Button2" type="Button" parent="." unique_id=1886640557]
+layout_mode = 0
+offset_left = 395.0
+offset_top = 455.0
+offset_right = 775.0
+offset_bottom = 553.0
+theme_override_colors/font_color = Color(0.36308503, 0.43704382, 0.49656916, 1)
+theme_override_colors/font_pressed_color = Color(0.2728913, 0.59968615, 0.5955337, 1)
+theme_override_colors/font_hover_color = Color(0.34785354, 0.627889, 0.84613425, 1)
+theme_override_fonts/font = ExtResource("3_anw5y")
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxTexture_ql73s")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_v0s4m")
+theme_override_styles/hover = SubResource("StyleBoxTexture_oeq8l")
+text = "Controls
+"
+script = ExtResource("3_40rnk")
+target_scene = "uid://bphttbmtcrrvb"
+
+[node name="Button3" type="Button" parent="." unique_id=903237422]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -560.0
+offset_top = 231.0
+offset_right = -340.0
+offset_bottom = 303.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.36308503, 0.43704382, 0.49656916, 1)
+theme_override_colors/font_pressed_color = Color(0.2728913, 0.59968615, 0.5955337, 1)
+theme_override_colors/font_hover_color = Color(0.34785354, 0.627889, 0.84613425, 1)
+theme_override_fonts/font = ExtResource("3_anw5y")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxTexture_ql73s")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_v0s4m")
+theme_override_styles/hover = SubResource("StyleBoxTexture_oeq8l")
+text = "Settings"
+script = ExtResource("3_40rnk")
+target_scene = "uid://cgk6jhden171b"

@@ -4,6 +4,7 @@
 [ext_resource type="FontFile" uid="uid://btv1hcopvectr" path="res://Assets/PixelifySans-Regular.ttf" id="1_tfyve"]
 [ext_resource type="Texture2D" uid="uid://ckivx2waakvs0" path="res://Assets/Button01.png" id="3_4q7xm"]
 [ext_resource type="Script" uid="uid://cybnawfvh6jxt" path="res://Script/button.gd" id="4_ilesh"]
+[ext_resource type="Script" uid="uid://ce2f335ynmmdy" path="res://Script/deathtext.gd" id="5_ilesh"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3cih5"]
 texture = ExtResource("3_4q7xm")
@@ -104,10 +105,21 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = 135.5
 offset_top = 86.0
-offset_right = 653.5
+offset_right = 624.5
 offset_bottom = 240.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0.55223656, 0.14637923, 0.29455322, 1)
 theme_override_fonts/font = ExtResource("1_tfyve")
-theme_override_font_sizes/font_size = 128
+theme_override_font_sizes/font_size = 64
+
+[node name="Label2" type="Label" parent="." unique_id=1846967686]
+layout_mode = 0
+offset_left = 79.0
+offset_top = 79.0
+offset_right = 119.0
+offset_bottom = 118.0
+theme_override_colors/font_color = Color(0.6451053, 0.3136741, 0.43424702, 1)
+theme_override_fonts/font = ExtResource("1_tfyve")
+theme_override_font_sizes/font_size = 32
+script = ExtResource("5_ilesh")

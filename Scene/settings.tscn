@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://cgk6jhden171b"]
+
+[ext_resource type="Script" uid="uid://b356tspng2lnb" path="res://Script/settings.gd" id="1_cmh6x"]
+[ext_resource type="FontFile" uid="uid://btv1hcopvectr" path="res://Assets/PixelifySans-Regular.ttf" id="1_mvx5f"]
+[ext_resource type="Texture2D" uid="uid://ckivx2waakvs0" path="res://Assets/Button01.png" id="2_cmh6x"]
+[ext_resource type="Script" uid="uid://cybnawfvh6jxt" path="res://Script/button.gd" id="3_cwsml"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ytsmf"]
+texture = ExtResource("2_cmh6x")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cclqt"]
+texture = ExtResource("2_cmh6x")
+modulate_color = Color(0.4630682, 0.4630682, 0.463068, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ampvf"]
+texture = ExtResource("2_cmh6x")
+modulate_color = Color(0.5963672, 0.59636724, 0.59636706, 1)
+
+[node name="Control" type="Control" unique_id=643788425]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_cmh6x")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=21619133]
+layout_mode = 0
+offset_right = 1149.0
+offset_bottom = 645.0
+color = Color(0, 0, 0, 1)
+
+[node name="BackButton" type="Button" parent="." unique_id=2100582825]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 15.0
+offset_right = 222.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(0.36308503, 0.43704382, 0.49656916, 1)
+theme_override_colors/font_pressed_color = Color(0.2728913, 0.59968615, 0.5955337, 1)
+theme_override_colors/font_hover_color = Color(0.34785354, 0.627889, 0.84613425, 1)
+theme_override_fonts/font = ExtResource("1_mvx5f")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxTexture_ytsmf")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_cclqt")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ampvf")
+text = "Main Menu"
+script = ExtResource("3_cwsml")
+target_scene = "uid://cbvonxbd7hdsc"
+
+[node name="TitleLabel" type="Label" parent="." unique_id=303810329]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -218.0
+offset_top = 20.0
+offset_right = 199.0
+offset_bottom = 136.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.5052914, 0.4816718, 0.8441736, 1)
+theme_override_fonts/font = ExtResource("1_mvx5f")
+theme_override_font_sizes/font_size = 96
+text = "Settings"
+
+[node name="FullscreenButton" type="CheckButton" parent="." unique_id=1155878253]
+custom_minimum_size = Vector2(5, 5)
+layout_mode = 0
+offset_left = 336.0
+offset_top = 138.0
+offset_right = 514.0
+offset_bottom = 211.0
+scale = Vector2(3, 3)
+theme_override_fonts/font = ExtResource("1_mvx5f")
+theme_override_font_sizes/font_size = 24
+text = "Fullscreen: "
+
+[node name="VolumeLabel" type="Label" parent="." unique_id=1779671724]
+layout_mode = 0
+offset_left = 349.0
+offset_top = 302.0
+offset_right = 800.0
+offset_bottom = 379.0
+theme_override_fonts/font = ExtResource("1_mvx5f")
+theme_override_font_sizes/font_size = 64
+text = "MasterVolume:"
+
+[node name="VolumeBar" type="Control" parent="." unique_id=1918325545]
+anchors_preset = 0
+offset_left = 336.0
+offset_top = 417.0
+offset_right = 813.0
+offset_bottom = 458.0
+
+[node name="Fill" type="ColorRect" parent="VolumeBar" unique_id=492145757]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 5.0
+offset_right = 472.0
+offset_bottom = 41.0
+mouse_filter = 2
+color = Color(0.18630081, 0.7271534, 0.6976196, 1)
+
+[node name="PercentLabel" type="Label" parent="VolumeBar" unique_id=1433636956]
+layout_mode = 0
+offset_left = 196.0
+offset_top = 5.0
+offset_right = 258.0
+offset_bottom = 39.0
+theme_override_fonts/font = ExtResource("1_mvx5f")
+theme_override_font_sizes/font_size = 24
+text = "100%"

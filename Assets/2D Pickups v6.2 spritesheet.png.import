@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://4dud5068wj21"
-path="res://.godot/imported/knight.png-f472b64305368cee1f380a5cb35bd9ab.ctex"
+uid="uid://dvedcdjxd0rvs"
+path="res://.godot/imported/2D Pickups v6.2 spritesheet.png-207812b0e607abf8d658f4a093c24e77.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/knight.png"
-dest_files=["res://.godot/imported/knight.png-f472b64305368cee1f380a5cb35bd9ab.ctex"]
+source_file="res://Assets/2D Pickups v6.2 spritesheet.png"
+dest_files=["res://.godot/imported/2D Pickups v6.2 spritesheet.png-207812b0e607abf8d658f4a093c24e77.ctex"]
 
 [params]
 

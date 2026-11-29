@@ -3,6 +3,7 @@ extends CharacterBody2D
 @export_group("Health & Movement")
 @export var max_health: int = 3
 @export var invincibility_time: float = 1.0
+@export var spike_flash_color: Color = Color(0.45, 0.45, 0.45, 1.0)
 @export var speed: float = 300.0
 @export var jump_velocity: float = -400.0
 @export_file("*.tscn") var death_menu_path: String
@@ -10,6 +11,7 @@ extends CharacterBody2D
 @export_group("Weapon & Magazine")
 @export var bullet_scene: PackedScene
 @export var max_bullets: int = 10
+@export var ammo_pickup_threshold: int = 10
 @export var reload_time: float = 1.2
 @export var auto_reload: bool = true
 @export var shoot_delay: float = 0.2
@@ -30,6 +32,8 @@ extends CharacterBody2D
 var gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity")
 var health: int
 var current_bullets: int
+var shots_fired_since_pickup: int = 0
+var needs_ammo_pickup: bool = false
 var is_reloading: bool = false
 var is_firing_delay: bool = false
 var is_dead: bool = false
@@ -44,10 +48,13 @@ func _ready() -> void:
 	add_to_group("player")
 	health = max_health
 	current_bullets = max_bullets
+	shots_fired_since_pickup = 0
+	needs_ammo_pickup = false
 	muzzle_offset_x = absf(muzzle.position.x)
 	base_muzzle_y = muzzle.position.y
 	update_health_ui()
 	update_ammo_ui()
+
 
 	if pause_menu_scene != null:
 		pause_menu_instance = pause_menu_scene.instantiate()
@@ -70,9 +77,12 @@ func _physics_process(delta: float) -> void:
 
 	if invincible_timer > 0.0:
 		invincible_timer -= delta
-		sprite.modulate.a = 0.4 if fmod(invincible_timer, 0.2) > 0.1 else 1.0
+		var is_dim: bool = fmod(invincible_timer, 0.2) > 0.1
+		var base_col: Color = spike_flash_color if is_dim else Color.WHITE
+		base_col.a = 0.6 if is_dim else 1.0
+		sprite.modulate = base_col
 		if invincible_timer <= 0.0:
-			sprite.modulate.a = 1.0
+			sprite.modulate = Color.WHITE
 
 	if not is_on_floor():
 		velocity.y += gravity * delta
@@ -91,7 +101,7 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0.0, speed)
 
 	if InputMap.has_action("reload") and Input.is_action_just_pressed("reload"):
-		if not is_reloading and not is_firing_delay and current_bullets < max_bullets:
+		if not needs_ammo_pickup and not is_reloading and not is_firing_delay and current_bullets < max_bullets:
 			start_reload()
 
 	if Input.is_action_just_pressed("shoot"):
@@ -137,7 +147,7 @@ func take_damage(amount: int = 1) -> void:
 		is_dead = true
 		is_playing_action = true
 		velocity = Vector2.ZERO
-		sprite.modulate.a = 1.0
+		sprite.modulate = Color.WHITE
 		if sprite.sprite_frames != null and sprite.sprite_frames.has_animation("death"):
 			sprite.play("death")
 		else:
@@ -145,6 +155,18 @@ func take_damage(amount: int = 1) -> void:
 	else:
 		is_playing_action = true
 		sprite.play("damage")
+
+func flash_grey(duration: float = 0.25) -> void:
+	if is_dead:
+		return
+	invincible_timer = maxf(invincible_timer, duration)
+
+func refill_ammo() -> void:
+	shots_fired_since_pickup = 0
+	needs_ammo_pickup = false
+	is_reloading = false
+	current_bullets = max_bullets
+	update_ammo_ui()
 
 func go_to_death_menu() -> void:
 	if death_menu_path.is_empty():
@@ -158,8 +180,15 @@ func shoot() -> void:
 	if get_tree().paused or bullet_scene == null or is_reloading or is_firing_delay or is_dead:
 		return
 
+	if needs_ammo_pickup:
+		update_ammo_ui()
+		return
+
 	if current_bullets <= 0:
-		if auto_reload:
+		if shots_fired_since_pickup >= ammo_pickup_threshold:
+			needs_ammo_pickup = true
+			update_ammo_ui()
+		elif auto_reload:
 			start_reload()
 		return
 
@@ -181,6 +210,7 @@ func shoot() -> void:
 		return
 
 	current_bullets -= 1
+	shots_fired_since_pickup += 1
 	update_ammo_ui()
 
 	if shoot_sound != null:
@@ -205,15 +235,23 @@ func shoot() -> void:
 
 	is_firing_delay = false
 
-	if current_bullets <= 0 and auto_reload:
-		start_reload()
+	if current_bullets <= 0:
+		if shots_fired_since_pickup >= ammo_pickup_threshold:
+			needs_ammo_pickup = true
+			update_ammo_ui()
+		elif auto_reload:
+			start_reload()
 
 func start_reload() -> void:
-	if is_reloading:
+	if is_reloading or needs_ammo_pickup:
 		return
 	is_reloading = true
 	update_ammo_ui()
 	await get_tree().create_timer(reload_time).timeout
+	if needs_ammo_pickup:
+		is_reloading = false
+		update_ammo_ui()
+		return
 	current_bullets = max_bullets
 	is_reloading = false
 	update_ammo_ui()
@@ -225,7 +263,9 @@ func update_health_ui() -> void:
 func update_ammo_ui() -> void:
 	if ammo_label == null:
 		return
-	if is_reloading:
+	if needs_ammo_pickup:
+		ammo_label.text = "Ammo: 0 / %d (Pick up ammo!)" % max_bullets
+	elif is_reloading:
 		ammo_label.text = "Reloading..."
 	else:
 		ammo_label.text = "Ammo: %d / %d" % [current_bullets, max_bullets]
