@@ -12,6 +12,9 @@
 [ext_resource type="PackedScene" uid="uid://bwh3u84nnuerq" path="res://Scene/enemy3.tscn" id="9_juvko"]
 [ext_resource type="PackedScene" uid="uid://b2p3gn74vfjw" path="res://Scene/enemy4.tscn" id="10_oxf4p"]
 [ext_resource type="PackedScene" uid="uid://b6xqxjfsmri15" path="res://Scene/pause.tscn" id="11_qnd2i"]
+[ext_resource type="PackedScene" uid="uid://bfwxa4vtc8xuf" path="res://Scene/spikes.tscn" id="13_terop"]
+[ext_resource type="PackedScene" uid="uid://bdtypw6d0g0py" path="res://Scene/ammopickup.tscn" id="14_wh43f"]
+[ext_resource type="PackedScene" uid="uid://bsohwlfwqcapn" path="res://Scene/movingplatform.tscn" id="15_ihcxf"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mo5db"]
 texture = ExtResource("3_3hbg1")
@@ -337,13 +340,90 @@ sources/1 = SubResource("TileSetAtlasSource_ew235")
 [sub_resource type="ImageTexture" id="ImageTexture_wp5od"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wwvhg"]
+size = Vector2(38, 32)
+
+[sub_resource type="Animation" id="Animation_rgqxc"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(146, 208)]
+}
+
+[sub_resource type="Animation" id="Animation_vh0q1"]
+resource_name = "move"
+length = 2.6666667
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(146, 180), Vector2(145, 281)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_yl1cq"]
+_data = {
+&"RESET": SubResource("Animation_rgqxc"),
+&"move": SubResource("Animation_vh0q1")
+}
+
+[sub_resource type="Animation" id="Animation_ihcxf"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(50, -18)]
+}
+
+[sub_resource type="Animation" id="Animation_yl1cq"]
+resource_name = "move"
+length = 2.1
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(50, -18), Vector2(50, 32)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ysb5q"]
+_data = {
+&"RESET": SubResource("Animation_ihcxf"),
+&"move": SubResource("Animation_yl1cq")
+}
 
 [node name="Game 2" type="Node2D" unique_id=1797657174]
 position = Vector2(-554, -27)
 script = ExtResource("1_ollcn")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=301292297]
-position = Vector2(7, 122)
+position = Vector2(51, 119)
 scale = Vector2(1.8244445, 1)
 texture = ExtResource("1_h2xay")
 
@@ -351,14 +431,14 @@ texture = ExtResource("1_h2xay")
 position = Vector2(-191, 264)
 tile_set = SubResource("TileSet_b8pla")
 format = 2
-layer_0/tile_data = PackedInt32Array(131067, 393217, 0, 131068, 196609, 2, 131069, 196609, 2, 131070, 196609, 2, 131071, 196609, 2, 65536, 196609, 2, 65537, 196609, 2, 65531, 262145, 2, 65538, 393217, 2, 65539, 196609, 2, 65540, 196609, 2, 65541, 196609, 2, 65542, 196609, 2, 65543, 196609, 2, 65544, 393217, 2, 65545, 196609, 2, 65546, 196609, 2, 65547, 196609, 2, 65548, 196609, 2, 12, 196609, 2, -65524, 196609, 2, -131060, 196609, 2, -131059, 196609, 2, -131058, 196609, 2, -131057, 196609, 2, -131056, 393217, 2, -131055, 196609, 2, -131054, 196609, 2, -196590, 196609, 2, -262126, 196609, 2, -262121, 196609, 2, -262120, 196609, 2, -327656, 196609, 2, -65532, 196609, 2, -65533, 393217, 2, -65531, 196609, 2, -65530, 196609, 2, -131066, 196609, 2, -196602, 196609, 2, -262138, 196609, 2, -262137, 196609, 2, -262136, 196609, 2, -262135, 393217, 2, -262134, 196609, 2, -262133, 196609, 2, -458750, 196609, 2, -589822, 196609, 2, -524282, 196609, 2, -589813, 196609, 2, -589812, 196609, 2, -589811, 393217, 2, -589810, 196609, 2, -589809, 196609, 2, -589808, 196609, 2, -589807, 196609, 2, -589806, 196609, 2, -655342, 196609, 2, -720878, 196609, 2, -720877, 196609, 2, -720876, 196609, 2, -720875, 393217, 2, -720874, 196609, 2, -720873, 196609, 2, -720872, 393217, 2, -786408, 196609, 2, -851944, 196609, 2, -786409, 196609, 2, -851958, 196609, 2, -851957, 196609, 2, -851956, 196609, 2, -851955, 196609, 2, -851959, 393217, 2, -917491, 196609, 2, -983027, 196609, 2, -1048563, 196609, 2, -1114099, 196609, 2, -1179635, 196609, 2, -1114095, 196609, 2, -1114094, 196609, 2, -1114093, 393217, 2, -1114092, 196609, 2, -1114091, 196609, 2, -1114090, 196609, 2, -1114089, 196609, 2, -1114088, 196609, 2, -1114087, 196609, 2, -1114086, 196609, 2, -1114085, 196609, 2, -1114084, 393217, 2, -1114083, 196609, 2, -1114082, 196609, 2, -1114081, 196609, 2, -1114080, 393217, 2, -1179616, 196609, 2, -1245152, 196609, 2, -1048544, 196609, 2, -983008, 196609, 2, -917472, 196609, 2, -851936, 196609, 2, -786400, 393217, 2, -720864, 196609, 2, -655328, 196609, 2, -589792, 196609, 2, -524256, 196609, 2, -524257, 393217, 2, -524258, 196609, 2, -458720, 196609, 2, -393184, 196609, 2, -327648, 196609, 2, -196576, 196609, 2, -262112, 196609, 2, -131040, 196609, 2, -131041, 393217, 2, -131042, 196609, 2, -131043, 196609, 2, -131044, 393217, 2, -131045, 196609, 2, -131046, 196609, 2, -524283, 327681, 0, -524284, 327681, 0, -524285, 327681, 0, -524286, 196609, 2, -262122, 327681, 0, -262123, 327681, 0, -262124, 327681, 0, -262125, 327681, 0, -524260, 327681, 0, -524259, 327681, 0, -1114098, 327681, 0, -1114097, 327681, 0, -1114096, 327681, 0, -655331, 1, 0, -589795, 1, 1, -655330, 65537, 0, -589794, 65537, 1, -655329, 131073, 0, -589793, 131073, 1, -2359260, 65537, 1, -720890, 196609, 2, -720889, 262145, 2)
+layer_0/tile_data = PackedInt32Array(131067, 393217, 2, 131068, 458753, 2, 131069, 524289, 2, 131070, 458753, 2, 131071, 524289, 2, 65531, 327681, 2, 65538, 393217, 2, 65539, 458753, 2, 65540, 524289, 2, 65541, 458753, 2, 65542, 524289, 2, 65543, 196609, 2, 65544, 262145, 2, 65545, 393217, 2, 65546, 196609, 2, 65547, 262145, 2, 65548, 327681, 1, 12, 327681, 1, -65524, 327681, 1, -131060, 327681, 1, -131059, 458753, 2, -131058, 524289, 2, -131057, 393217, 2, -131056, 393217, 2, -131055, 458753, 2, -131054, 524289, 2, -196590, 393217, 1, -262126, 327681, 1, -262121, 458753, 2, -262120, 524289, 2, -65532, 458753, 2, -65531, 524289, 2, -65530, 393217, 0, -262138, 393217, 0, -262137, 458753, 2, -262136, 524289, 2, -262135, 393217, 2, -589813, 458753, 2, -589812, 524289, 2, -589811, 393217, 2, -589810, 458753, 2, -589809, 524289, 2, -589808, 393217, 2, -720877, 458753, 2, -720876, 524289, 2, -720875, 393217, 2, -720874, 458753, 2, -720873, 524289, 2, -720872, 393217, 2, -851958, 196609, 2, -851957, 262145, 2, -851956, 393217, 2, -851955, 327681, 1, -851959, 393217, 2, -1114093, 393217, 2, -1114092, 458753, 2, -1114091, 524289, 2, -1114090, 393217, 2, -1114089, 393217, 2, -1114088, 458753, 2, -1114087, 524289, 2, -1114086, 393217, 2, -1114085, 458753, 2, -1114084, 524289, 2, -1114083, 393217, 2, -1114082, 458753, 2, -1114081, 524289, 2, -1114080, 393217, 2, -131041, 393217, 2, -131042, 262145, 2, -131043, 196609, 2, -131044, 393217, 2, -131045, 262145, 2, -131046, 196609, 2, -2359260, 65537, 1, -720890, 196609, 2, -720889, 262145, 2, -458753, 196609, 2, -524288, 262145, 2, -524287, 393217, 2, -524286, 393217, 2, -524285, 196609, 2, -524284, 262145, 2, -589825, 458753, 0, -524289, 458753, 1, -1114105, 196609, 2, -1114104, 262145, 2, -786398, 1, 0, -720862, 1, 1, -786397, 65537, 0, -720861, 65537, 1, -786396, 131073, 0, -720860, 131073, 1, -851931, 655361, 3, -786395, 655361, 3, -720859, 655361, 3, -655323, 655361, 3, -786404, 196609, 2, -786403, 262145, 2, -458722, 196609, 2, -458721, 262145, 2, -131040, 196609, 2, -131039, 262145, 2, 65564, 196609, 2, 65565, 262145, 2, 65571, 196609, 2, 65572, 262145, 2, -1114114, 196609, 2, -1114113, 262145, 2, -1245148, 458753, 2, -1245147, 524289, 2, -851932, 655361, 3, -851933, 655361, 3, -851934, 655361, 3, -589824, 327681, 2, -589791, 196609, 2, -589790, 262145, 2, -589789, 196609, 2, -589788, 262145, 2, -655326, 1, 2, -655325, 65537, 2, -655324, 131073, 2, -589787, 655361, 3, -917467, 196609, 2, -917466, 262145, 2, -1179630, 196609, 2, -1179629, 262145, 2, -1245167, 196609, 2, -1245166, 262145, 2)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1689265249]
 position = Vector2(21, 13)
 texture = SubResource("ImageTexture_wp5od")
 
 [node name="main charac" parent="." unique_id=2113342608 instance=ExtResource("4_kkqvx")]
-position = Vector2(-175, 282)
+position = Vector2(-229, 281)
 scale = Vector2(1.1, 1.1)
 speed = 130.0
 jump_velocity = -350.0
@@ -366,94 +446,184 @@ death_menu_path = "uid://cbvonxbd7hdsc"
 shoot_delay = 0.3
 
 [node name="portal" type="Area2D" parent="." unique_id=120190611]
-position = Vector2(76, -47)
+position = Vector2(156, -80)
 script = ExtResource("5_4djgy")
 next_level_path = "uid://ca3s73ymalttl"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="portal" unique_id=1666102019]
-position = Vector2(220, 173)
+position = Vector2(215, 179)
 shape = SubResource("RectangleShape2D_wwvhg")
 
 [node name="Area2D" parent="." unique_id=153257505 instance=ExtResource("6_wwvhg")]
-position = Vector2(6, 296)
+position = Vector2(58, 326)
 
 [node name="enemy 1" parent="." unique_id=713681290 instance=ExtResource("7_7uxcy")]
 position = Vector2(82, 213)
-chase_speed = 70.0
+chase_speed = 90.0
 ray_distance = 60.0
 
 [node name="enemy 1-2" parent="." unique_id=503215258 instance=ExtResource("7_7uxcy")]
-position = Vector2(305, -26)
-chase_speed = 150.0
-ray_distance = 250.0
+position = Vector2(196, -27)
+facing_direction = 1
+chase_speed = 70.0
+ray_distance = 150.0
+lose_sight_distance = 120.0
 
 [node name="enemy2" parent="." unique_id=694153191 instance=ExtResource("8_ol703")]
-position = Vector2(-136, 123)
+position = Vector2(-183, 109)
 bullet_speed = 150.0
+ray_distance = 200.0
 fire_cooldown = 1.5
 
 [node name="enemy2-1" parent="." unique_id=681257156 instance=ExtResource("8_ol703")]
-position = Vector2(163, 74)
+position = Vector2(200, 75)
 bullet_speed = 150.0
-ray_distance = 120.0
+ray_distance = 150.0
 fire_cooldown = 2.0
 facing_direction = -1
 
 [node name="enemy3" parent="." unique_id=1968063297 instance=ExtResource("9_juvko")]
-position = Vector2(123, -17)
+position = Vector2(173, -17)
 facing_direction = -1
 move_speed = 150.0
+min_jump_distance = 18.0
+jump_horizontal_speed = 180.0
 ray_distance = 70.0
 
 [node name="enemy4" parent="." unique_id=1694631858 instance=ExtResource("10_oxf4p")]
-position = Vector2(-169, 64)
+position = Vector2(-162, 20)
 fly_speed = 80.0
 
 [node name="enemy5" parent="." unique_id=741530605 instance=ExtResource("10_oxf4p")]
-position = Vector2(49, 161)
+position = Vector2(169, 252)
 fly_speed = 80.0
 
 [node name="enemy6" parent="." unique_id=1720918629 instance=ExtResource("10_oxf4p")]
-position = Vector2(171, 135)
+position = Vector2(86, 44)
 fly_speed = 80.0
 
 [node name="enemy8" parent="." unique_id=752275584 instance=ExtResource("10_oxf4p")]
-position = Vector2(265, 178)
+position = Vector2(359, 160)
 fly_speed = 80.0
 
 [node name="enemy9" parent="." unique_id=2033463791 instance=ExtResource("10_oxf4p")]
-position = Vector2(-259, 180)
+position = Vector2(-229, 172)
 fly_speed = 80.0
 
 [node name="enemy10" parent="." unique_id=1643869038 instance=ExtResource("9_juvko")]
-position = Vector2(192.99998, 190.99998)
+position = Vector2(206.99998, 191)
 facing_direction = -1
-move_speed = 150.0
+move_speed = 130.0
+jump_trigger_distance = 90.0
 ray_distance = 70.0
 
 [node name="enemy11" parent="." unique_id=879931500 instance=ExtResource("8_ol703")]
-position = Vector2(203, 43)
+position = Vector2(273, 59)
 bullet_speed = 150.0
 fire_cooldown = 1.5
 facing_direction = -1
 
 [node name="enemy7" parent="." unique_id=241943106 instance=ExtResource("10_oxf4p")]
-position = Vector2(258, 38)
+position = Vector2(96, -71)
 fly_speed = 80.0
 
 [node name="CanvasLayer" parent="." unique_id=1308007154 instance=ExtResource("11_qnd2i")]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=11890582]
-position = Vector2(-96.900024, 228.1)
+position = Vector2(78.999985, 253)
 scale = Vector2(0.88000005, 0.88000005)
 zoom = Vector2(1.6, 1.6)
 limit_left = -887
-limit_top = -110
-limit_right = -147
+limit_top = -117
+limit_right = -110
 limit_bottom = 302
 
 [node name="PortalSpawn" type="Marker2D" parent="." unique_id=1111304317]
-position = Vector2(221, -20)
+position = Vector2(402, -52)
 
 [node name="Area2D2" parent="." unique_id=567373558 instance=ExtResource("6_wwvhg")]
 position = Vector2(-10, 328)
+
+[node name="enemy12" parent="." unique_id=625482298 instance=ExtResource("8_ol703")]
+position = Vector2(-210, -37)
+bullet_speed = 150.0
+ray_distance = 450.0
+
+[node name="enemy13" parent="." unique_id=1677089202 instance=ExtResource("9_juvko")]
+position = Vector2(248, 222)
+move_speed = 130.0
+jump_trigger_distance = 70.0
+
+[node name="enemy 2" parent="." unique_id=628326931 instance=ExtResource("7_7uxcy")]
+position = Vector2(-90, 232)
+chase_speed = 70.0
+ray_distance = 60.0
+
+[node name="enemy14" parent="." unique_id=787344833 instance=ExtResource("8_ol703")]
+position = Vector2(269, 268)
+
+[node name="enemy 3" parent="." unique_id=1634665403 instance=ExtResource("7_7uxcy")]
+position = Vector2(417, 19)
+chase_speed = 100.0
+
+[node name="enemy15" parent="." unique_id=13344231 instance=ExtResource("9_juvko")]
+position = Vector2(80, 111)
+facing_direction = -1
+move_speed = 130.0
+jump_trigger_distance = 70.0
+
+[node name="Area2D3" parent="." unique_id=846338564 instance=ExtResource("13_terop")]
+position = Vector2(-36, 271)
+
+[node name="Area2D4" parent="." unique_id=1087969895 instance=ExtResource("13_terop")]
+position = Vector2(-31, 271)
+
+[node name="Area2D5" parent="." unique_id=239270311 instance=ExtResource("13_terop")]
+position = Vector2(-26, 271)
+
+[node name="Area2D6" parent="." unique_id=1657514287 instance=ExtResource("13_terop")]
+position = Vector2(334, 223)
+
+[node name="Area2D7" parent="." unique_id=1008918964 instance=ExtResource("13_terop")]
+position = Vector2(339, 223)
+
+[node name="Area2D8" parent="." unique_id=1496160652 instance=ExtResource("13_terop")]
+position = Vector2(-15, 48)
+
+[node name="Area2D9" parent="." unique_id=2089122089 instance=ExtResource("13_terop")]
+position = Vector2(-10, 48)
+
+[node name="Area2D10" parent="." unique_id=817463433 instance=ExtResource("13_terop")]
+position = Vector2(370, 47)
+
+[node name="Area2D11" parent="." unique_id=583931077 instance=ExtResource("13_terop")]
+position = Vector2(376, 47)
+
+[node name="Area2D12" parent="." unique_id=1383845622 instance=ExtResource("13_terop")]
+position = Vector2(382, 47)
+
+[node name="Area2D13" parent="." unique_id=354091128 instance=ExtResource("14_wh43f")]
+position = Vector2(-72, 180)
+
+[node name="Area2D14" parent="." unique_id=1734364702 instance=ExtResource("14_wh43f")]
+position = Vector2(-68, -30)
+
+[node name="Area2D15" parent="." unique_id=600689239 instance=ExtResource("14_wh43f")]
+position = Vector2(381, 253)
+
+[node name="Area2D16" parent="." unique_id=154097610 instance=ExtResource("14_wh43f")]
+position = Vector2(301, 119)
+
+[node name="AnimatableBody2D" parent="." unique_id=761229671 instance=ExtResource("15_ihcxf")]
+position = Vector2(146, 208)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="AnimatableBody2D" unique_id=1631138126]
+libraries/ = SubResource("AnimationLibrary_yl1cq")
+autoplay = &"move"
+
+[node name="AnimatableBody2D2" parent="." unique_id=826608676 instance=ExtResource("15_ihcxf")]
+position = Vector2(50, -18)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="AnimatableBody2D2" unique_id=1771041722]
+libraries/ = SubResource("AnimationLibrary_ysb5q")
+autoplay = &"move"

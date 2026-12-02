@@ -1041,7 +1041,6 @@ lose_sight_distance = 180.0
 
 [node name="enemy5" parent="." unique_id=72308051 instance=ExtResource("8_j2plr")]
 position = Vector2(206, -112)
-fly_speed = 130.0
 lose_sight_distance = 200.0
 
 [node name="enemy3" parent="." unique_id=1968063297 instance=ExtResource("9_41dl6")]

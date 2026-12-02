@@ -244,6 +244,7 @@ size = Vector2(10, 14)
 [node name="main charac" type="CharacterBody2D" unique_id=2113342608]
 position = Vector2(15, 5)
 script = ExtResource("1_t7x12")
+max_health = 6
 death_menu_path = "uid://dj1s60w7fkefr"
 bullet_scene = ExtResource("2_p1wqr")
 muzzle_aim_y_scale = 20.0
@@ -272,12 +273,16 @@ offset_left = 7.0
 offset_top = 16.0
 offset_right = 47.0
 offset_bottom = 39.0
+theme_override_fonts/font = ExtResource("6_xftfx")
+theme_override_font_sizes/font_size = 24
 
 [node name="ScoreLabel" type="Label" parent="HUD" unique_id=259347005]
 offset_left = 5.0
 offset_top = 50.0
 offset_right = 66.0
 offset_bottom = 73.0
+theme_override_fonts/font = ExtResource("6_xftfx")
+theme_override_font_sizes/font_size = 24
 text = "Score: 0"
 
 [node name="HealthLabel" type="Label" parent="HUD" unique_id=508564111]
@@ -285,6 +290,8 @@ offset_left = 5.0
 offset_top = 80.0
 offset_right = 45.0
 offset_bottom = 103.0
+theme_override_fonts/font = ExtResource("6_xftfx")
+theme_override_font_sizes/font_size = 24
 
 [node name="ShootSound" type="AudioStreamPlayer" parent="." unique_id=5731042]
 stream = ExtResource("4_42s6t")

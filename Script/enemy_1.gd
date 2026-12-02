@@ -8,6 +8,7 @@ extends CharacterBody2D
 @export var ray_distance: float = 300.0
 @export var lose_sight_distance: float = 450.0
 @export var deadzone_x: float = 12.0
+@export var contact_cooldown: float = 0.6
 @export var flash_color: Color = Color(0.45, 0.45, 0.45, 1.0)
 @export var flash_duration: float = 0.12
 
@@ -20,6 +21,7 @@ var health: int
 var is_chasing: bool = false
 var target_player: Node2D = null
 var _flash_tween: Tween
+var _contact_timer: float = 0.0
 
 func _ready() -> void:
 	add_to_group("enemy")
@@ -47,6 +49,9 @@ func _forget_target() -> void:
 	target_player = null
 
 func _physics_process(delta: float) -> void:
+	if _contact_timer > 0.0:
+		_contact_timer = maxf(0.0, _contact_timer - delta)
+
 	if not is_on_floor():
 		velocity.y += gravity * delta
 
@@ -68,18 +73,27 @@ func _physics_process(delta: float) -> void:
 			sprite.flip_h = (direction < 0.0)
 			raycast.target_position.x = ray_distance * direction
 		else:
-			velocity.x = move_toward(velocity.x, 0.0, chase_speed)
+			var direction: float = signf(dx) if absf(dx) > 0.01 else float(facing_direction)
+			velocity.x = direction * chase_speed
+			sprite.flip_h = (direction < 0.0)
+			raycast.target_position.x = ray_distance * direction
 	else:
 		velocity.x = move_toward(velocity.x, 0.0, chase_speed)
 
 	move_and_slide()
 
-	for body in hitbox.get_overlapping_bodies():
-		if body is CharacterBody2D and not body.is_in_group("enemy"):
-			if body.has_method("take_damage"):
-				body.take_damage(damage)
+	if _contact_timer <= 0.0:
+		for body in hitbox.get_overlapping_bodies():
+			if body is CharacterBody2D and not body.is_in_group("enemy"):
+				if body.has_method("take_damage"):
+					body.take_damage(damage)
+					_contact_timer = contact_cooldown
+					break
 
 func _on_hitbox_body_entered(body: Node2D) -> void:
+	if _contact_timer > 0.0:
+		return
 	if body is CharacterBody2D and not body.is_in_group("enemy"):
 		if body.has_method("take_damage"):
 			body.take_damage(damage)
+			_contact_timer = contact_cooldown

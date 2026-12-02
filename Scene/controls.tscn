@@ -79,6 +79,7 @@ theme_override_colors/font_color = Color(0.5416212, 0.6105947, 0.75084144, 1)
 theme_override_fonts/font = ExtResource("1_5rkpi")
 text = "THE PRINCESS IS WAITING FOR YOU...
 She awaits at the end of your journey — whether she welcomes you with open arms or turns you away depends entirely on your score. Prove your worth in battle, and remember: the princess has no respect for those who take shortcuts!
+(points are deducted if you use shortcuts)
 
 CONTROLS
 Move Left / Right  -  A / D  or  Left / Right Arrows
