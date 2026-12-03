@@ -8,11 +8,8 @@
 [ext_resource type="PackedScene" uid="uid://b45uypghsrwja" path="res://Scene/main charac.tscn" id="4_hs7fk"]
 [ext_resource type="Texture2D" uid="uid://dtwf8lfdxs3c6" path="res://Assets/princess(final).jpg" id="5_to0ds"]
 [ext_resource type="PackedScene" uid="uid://cg14pbbk4h2i2" path="res://Scene/death zone.tscn" id="6_6sp1n"]
-[ext_resource type="FontFile" uid="uid://btv1hcopvectr" path="res://Assets/PixelifySans-Regular.ttf" id="7_2yrvb"]
 [ext_resource type="Script" uid="uid://2xy5bcqiue0r" path="res://Script/portal.gd" id="10_s525j"]
-[ext_resource type="Script" uid="uid://o5p57teqcoj8" path="res://Script/winning text.gd" id="11_ko2an"]
 [ext_resource type="PackedScene" uid="uid://bsohwlfwqcapn" path="res://Scene/movingplatform.tscn" id="12_emolt"]
-[ext_resource type="Texture2D" uid="uid://bqcynamj8ptu2" path="res://Assets/—Pngtree—pixel art text box red_6180789.png" id="13_5yqsy"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6sp1n"]
 texture = ExtResource("2_hs7fk")
@@ -437,22 +434,3 @@ autoplay = &"move"
 [node name="Camera2D" type="Camera2D" parent="." unique_id=135834467]
 position = Vector2(657, 298)
 zoom = Vector2(1.4, 1.4)
-
-[node name="—pngtree—pixelArtTextBoxRed6180789" type="Sprite2D" parent="." unique_id=1210081699]
-position = Vector2(866, 115.99999)
-scale = Vector2(0.38146558, 0.23271893)
-texture = ExtResource("13_5yqsy")
-region_enabled = true
-region_rect = Rect2(34.890198, 197.09215, 580.2581, 434.43414)
-
-[node name="Label" type="Label" parent="." unique_id=1125989389]
-layout_mode = 0
-offset_left = 785.0
-offset_top = 88.0
-offset_right = 943.0
-offset_bottom = 140.0
-theme_override_colors/font_color = Color(0.5985906, 0.36355904, 0.7490496, 1)
-theme_override_fonts/font = ExtResource("7_2yrvb")
-theme_override_font_sizes/font_size = 12
-autowrap_mode = 3
-script = ExtResource("11_ko2an")

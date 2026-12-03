@@ -4,6 +4,9 @@
 [ext_resource type="Texture2D" uid="uid://cubc33o1lfo37" path="res://Assets/10.webp" id="1_uw1tq"]
 [ext_resource type="Texture2D" uid="uid://5uw5pu7ro6hu" path="res://Assets/Congrats.png" id="2_jycx4"]
 [ext_resource type="FontFile" uid="uid://btv1hcopvectr" path="res://Assets/PixelifySans-Regular.ttf" id="2_kgfqc"]
+[ext_resource type="Texture2D" uid="uid://cx1pvfrnt2rpm" path="res://Assets/Princess_Sofia_Royal_Magic.webp" id="5_53iet"]
+[ext_resource type="Texture2D" uid="uid://bqcynamj8ptu2" path="res://Assets/—Pngtree—pixel art text box red_6180789.png" id="6_7d5j2"]
+[ext_resource type="Script" uid="uid://o5p57teqcoj8" path="res://Script/winning text.gd" id="7_tpsj8"]
 
 [node name="Control" type="Control" unique_id=1103777329]
 layout_mode = 3
@@ -32,7 +35,7 @@ theme_override_font_sizes/font_size = 64
 text = "Created by Umer,Ahmad,Hanan."
 
 [node name="Congrats" type="Sprite2D" parent="." unique_id=1085775052]
-position = Vector2(1222, 236)
+position = Vector2(1993, 210.00002)
 scale = Vector2(0.22783168, 0.21260631)
 texture = ExtResource("2_jycx4")
 
@@ -49,3 +52,27 @@ offset_bottom = 571.0
 theme_override_colors/font_color = Color(0.3096429, 0.6378774, 0.61895406, 1)
 theme_override_fonts/font = ExtResource("2_kgfqc")
 theme_override_font_sizes/font_size = 64
+
+[node name="PrincessSofiaRoyalMagic" type="Sprite2D" parent="." unique_id=1743945070]
+position = Vector2(1106.0001, 285)
+scale = Vector2(0.2533333, 0.20824637)
+texture = ExtResource("5_53iet")
+
+[node name="—pngtree—pixelArtTextBoxRed6180789" type="Sprite2D" parent="." unique_id=375855649]
+position = Vector2(724, 179)
+scale = Vector2(0.8257002, 0.5590437)
+texture = ExtResource("6_7d5j2")
+region_enabled = true
+region_rect = Rect2(34.890198, 197.09215, 580.2581, 434.43414)
+
+[node name="Label2" type="Label" parent="." unique_id=1432637185]
+layout_mode = 0
+offset_left = 571.0
+offset_top = 98.0
+offset_right = 883.0
+offset_bottom = 245.0
+theme_override_colors/font_color = Color(0.18375874, 0.28635317, 0.6024551, 1)
+theme_override_fonts/font = ExtResource("2_kgfqc")
+theme_override_font_sizes/font_size = 28
+autowrap_mode = 3
+script = ExtResource("7_tpsj8")

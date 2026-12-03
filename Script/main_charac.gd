@@ -43,6 +43,7 @@ var facing_direction: int = 1
 var muzzle_offset_x: float
 var base_muzzle_y: float
 var pause_menu_instance: Node = null
+var reload_token: int = 0
 
 func _ready() -> void:
 	add_to_group("player")
@@ -54,7 +55,6 @@ func _ready() -> void:
 	base_muzzle_y = muzzle.position.y
 	update_health_ui()
 	update_ammo_ui()
-
 
 	if pause_menu_scene != null:
 		pause_menu_instance = pause_menu_scene.instantiate()
@@ -72,7 +72,15 @@ func _ready() -> void:
 	sprite.play("idle")
 
 func _physics_process(delta: float) -> void:
-	if get_tree().paused or is_dead:
+	if get_tree().paused:
+		return
+
+	# Dead: let the body fall to the ground instead of freezing in mid-air
+	if is_dead:
+		if not is_on_floor():
+			velocity.y += gravity * delta
+		velocity.x = 0.0
+		move_and_slide()
 		return
 
 	if invincible_timer > 0.0:
@@ -94,9 +102,12 @@ func _physics_process(delta: float) -> void:
 
 	if direction != 0.0:
 		velocity.x = direction * speed
-		facing_direction = int(signf(direction))
-		sprite.flip_h = (facing_direction < 0)
-		muzzle.position.x = muzzle_offset_x * facing_direction
+		# While a shot is being fired, keep facing the aim side so the
+		# sprite doesn't flip back and forth between aim and run direction
+		if not is_firing_delay:
+			facing_direction = int(signf(direction))
+			sprite.flip_h = (facing_direction < 0)
+			muzzle.position.x = muzzle_offset_x * facing_direction
 	else:
 		velocity.x = move_toward(velocity.x, 0.0, speed)
 
@@ -146,7 +157,9 @@ func take_damage(amount: int = 1) -> void:
 	if health <= 0:
 		is_dead = true
 		is_playing_action = true
-		velocity = Vector2.ZERO
+		is_reloading = false
+		reload_token += 1 # cancel any reload in progress
+		velocity.x = 0.0
 		sprite.modulate = Color.WHITE
 		if sprite.sprite_frames != null and sprite.sprite_frames.has_animation("death"):
 			sprite.play("death")
@@ -162,6 +175,7 @@ func flash_grey(duration: float = 0.25) -> void:
 	invincible_timer = maxf(invincible_timer, duration)
 
 func refill_ammo() -> void:
+	reload_token += 1 # cancel any reload in progress so it can't finish late
 	shots_fired_since_pickup = 0
 	needs_ammo_pickup = false
 	is_reloading = false
@@ -202,8 +216,10 @@ func shoot() -> void:
 	sprite.frame = 0
 	sprite.play("shoot")
 
+	# Kept on purpose: the delay syncs the bullet with the shoot animation.
+	# process_always = false so it pauses with the game.
 	if shoot_delay > 0.0:
-		await get_tree().create_timer(shoot_delay).timeout
+		await get_tree().create_timer(shoot_delay, false).timeout
 
 	if is_dead:
 		is_firing_delay = false
@@ -227,7 +243,7 @@ func shoot() -> void:
 	else:
 		spawn_pos.x += left_shift_x
 
-	var bullet: Area2D = bullet_scene.instantiate()
+	var bullet := bullet_scene.instantiate() as Bullet
 	get_tree().current_scene.add_child(bullet)
 	bullet.global_position = spawn_pos
 	bullet.direction = aim_direction
@@ -243,11 +259,15 @@ func shoot() -> void:
 			start_reload()
 
 func start_reload() -> void:
-	if is_reloading or needs_ammo_pickup:
+	if is_reloading or needs_ammo_pickup or is_dead:
 		return
 	is_reloading = true
 	update_ammo_ui()
-	await get_tree().create_timer(reload_time).timeout
+	var token: int = reload_token
+	await get_tree().create_timer(reload_time, false).timeout
+	# Reload was cancelled (ammo pickup or death happened meanwhile)
+	if token != reload_token or is_dead:
+		return
 	if needs_ammo_pickup:
 		is_reloading = false
 		update_ammo_ui()

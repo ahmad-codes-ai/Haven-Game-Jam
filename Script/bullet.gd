@@ -1,3 +1,4 @@
+class_name Bullet
 extends Area2D
 
 @export var damage: int = 1
@@ -22,10 +23,11 @@ var shooter: Node2D = null
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	_update_visual_orientation()
-	get_tree().create_timer(lifetime).timeout.connect(queue_free)
+	# process_always = false so the lifetime doesn't tick while the game is paused
+	get_tree().create_timer(lifetime, false).timeout.connect(queue_free)
 
 func _physics_process(delta: float) -> void:
-	position += direction * speed * delta
+	global_position += direction * speed * delta
 
 func _update_visual_orientation() -> void:
 	if sprite == null:
@@ -47,15 +49,14 @@ func _on_body_entered(body: Node2D) -> void:
 		return
 
 	if body.is_in_group("enemy"):
-		if is_enemy_bullet and not has_bounced:
-			return
 		if body.has_method("take_damage"):
 			body.take_damage(damage)
 		else:
 			body.queue_free()
 		_try_bounce(body)
 	elif body is CharacterBody2D:
-		if is_enemy_bullet or has_bounced:
+		# Non-enemy characters (e.g. the player) only get hurt by bounced bullets
+		if has_bounced:
 			if body.has_method("take_damage"):
 				body.take_damage(damage)
 			queue_free()
@@ -78,9 +79,11 @@ func _try_bounce(body: Node2D) -> void:
 		global_position + direction * 24.0
 	)
 	query.collision_mask = collision_mask
-	query.exclude = [self]
-	if is_instance_valid(shooter):
-		query.exclude.append(shooter)
+	# exclude expects RIDs, not nodes
+	var excluded: Array[RID] = [get_rid()]
+	if is_instance_valid(shooter) and shooter is CollisionObject2D:
+		excluded.append((shooter as CollisionObject2D).get_rid())
+	query.exclude = excluded
 
 	var hit: Dictionary = space_state.intersect_ray(query)
 	var next_dir: Vector2 = direction
@@ -97,4 +100,4 @@ func _try_bounce(body: Node2D) -> void:
 		next_dir = -direction
 
 	direction = next_dir
-	position += direction * 12.0
+	global_position += direction * 12.0

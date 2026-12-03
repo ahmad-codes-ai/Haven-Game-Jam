@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://bfwxa4vtc8xuf" path="res://Scene/spikes.tscn" id="13_terop"]
 [ext_resource type="PackedScene" uid="uid://bdtypw6d0g0py" path="res://Scene/ammopickup.tscn" id="14_wh43f"]
 [ext_resource type="PackedScene" uid="uid://bsohwlfwqcapn" path="res://Scene/movingplatform.tscn" id="15_ihcxf"]
+[ext_resource type="FontFile" uid="uid://btv1hcopvectr" path="res://Assets/PixelifySans-Regular.ttf" id="16_rgqxc"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mo5db"]
 texture = ExtResource("3_3hbg1")
@@ -340,7 +341,7 @@ sources/1 = SubResource("TileSetAtlasSource_ew235")
 [sub_resource type="ImageTexture" id="ImageTexture_wp5od"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wwvhg"]
-size = Vector2(38, 32)
+size = Vector2(63.625, 49)
 
 [sub_resource type="Animation" id="Animation_rgqxc"]
 length = 0.001
@@ -431,7 +432,7 @@ texture = ExtResource("1_h2xay")
 position = Vector2(-191, 264)
 tile_set = SubResource("TileSet_b8pla")
 format = 2
-layer_0/tile_data = PackedInt32Array(131067, 393217, 2, 131068, 458753, 2, 131069, 524289, 2, 131070, 458753, 2, 131071, 524289, 2, 65531, 327681, 2, 65538, 393217, 2, 65539, 458753, 2, 65540, 524289, 2, 65541, 458753, 2, 65542, 524289, 2, 65543, 196609, 2, 65544, 262145, 2, 65545, 393217, 2, 65546, 196609, 2, 65547, 262145, 2, 65548, 327681, 1, 12, 327681, 1, -65524, 327681, 1, -131060, 327681, 1, -131059, 458753, 2, -131058, 524289, 2, -131057, 393217, 2, -131056, 393217, 2, -131055, 458753, 2, -131054, 524289, 2, -196590, 393217, 1, -262126, 327681, 1, -262121, 458753, 2, -262120, 524289, 2, -65532, 458753, 2, -65531, 524289, 2, -65530, 393217, 0, -262138, 393217, 0, -262137, 458753, 2, -262136, 524289, 2, -262135, 393217, 2, -589813, 458753, 2, -589812, 524289, 2, -589811, 393217, 2, -589810, 458753, 2, -589809, 524289, 2, -589808, 393217, 2, -720877, 458753, 2, -720876, 524289, 2, -720875, 393217, 2, -720874, 458753, 2, -720873, 524289, 2, -720872, 393217, 2, -851958, 196609, 2, -851957, 262145, 2, -851956, 393217, 2, -851955, 327681, 1, -851959, 393217, 2, -1114093, 393217, 2, -1114092, 458753, 2, -1114091, 524289, 2, -1114090, 393217, 2, -1114089, 393217, 2, -1114088, 458753, 2, -1114087, 524289, 2, -1114086, 393217, 2, -1114085, 458753, 2, -1114084, 524289, 2, -1114083, 393217, 2, -1114082, 458753, 2, -1114081, 524289, 2, -1114080, 393217, 2, -131041, 393217, 2, -131042, 262145, 2, -131043, 196609, 2, -131044, 393217, 2, -131045, 262145, 2, -131046, 196609, 2, -2359260, 65537, 1, -720890, 196609, 2, -720889, 262145, 2, -458753, 196609, 2, -524288, 262145, 2, -524287, 393217, 2, -524286, 393217, 2, -524285, 196609, 2, -524284, 262145, 2, -589825, 458753, 0, -524289, 458753, 1, -1114105, 196609, 2, -1114104, 262145, 2, -786398, 1, 0, -720862, 1, 1, -786397, 65537, 0, -720861, 65537, 1, -786396, 131073, 0, -720860, 131073, 1, -851931, 655361, 3, -786395, 655361, 3, -720859, 655361, 3, -655323, 655361, 3, -786404, 196609, 2, -786403, 262145, 2, -458722, 196609, 2, -458721, 262145, 2, -131040, 196609, 2, -131039, 262145, 2, 65564, 196609, 2, 65565, 262145, 2, 65571, 196609, 2, 65572, 262145, 2, -1114114, 196609, 2, -1114113, 262145, 2, -1245148, 458753, 2, -1245147, 524289, 2, -851932, 655361, 3, -851933, 655361, 3, -851934, 655361, 3, -589824, 327681, 2, -589791, 196609, 2, -589790, 262145, 2, -589789, 196609, 2, -589788, 262145, 2, -655326, 1, 2, -655325, 65537, 2, -655324, 131073, 2, -589787, 655361, 3, -917467, 196609, 2, -917466, 262145, 2, -1179630, 196609, 2, -1179629, 262145, 2, -1245167, 196609, 2, -1245166, 262145, 2)
+layer_0/tile_data = PackedInt32Array(131067, 393217, 2, 131068, 458753, 2, 131069, 524289, 2, 131070, 458753, 2, 131071, 524289, 2, 65531, 327681, 2, 65538, 393217, 2, 65539, 458753, 2, 65540, 524289, 2, 65541, 458753, 2, 65542, 524289, 2, 65543, 196609, 2, 65544, 262145, 2, 65545, 393217, 2, 65546, 196609, 2, 65547, 262145, 2, 65548, 327681, 1, 12, 327681, 1, -65524, 327681, 1, -131060, 327681, 1, -131059, 458753, 2, -131058, 524289, 2, -131057, 393217, 2, -131056, 393217, 2, -131055, 458753, 2, -131054, 524289, 2, -196590, 393217, 1, -262126, 327681, 1, -262121, 458753, 2, -262120, 524289, 2, -65532, 458753, 2, -65531, 524289, 2, -65530, 393217, 0, -262138, 393217, 0, -262137, 458753, 2, -262136, 524289, 2, -262135, 393217, 2, -589813, 458753, 2, -589812, 524289, 2, -589811, 393217, 2, -589810, 458753, 2, -589809, 524289, 2, -589808, 393217, 2, -720877, 458753, 2, -720876, 524289, 2, -720875, 393217, 2, -720874, 458753, 2, -720873, 524289, 2, -720872, 393217, 2, -851958, 196609, 2, -851957, 262145, 2, -851956, 393217, 2, -851955, 327681, 1, -851959, 393217, 2, -1114093, 393217, 2, -1114092, 458753, 2, -1114091, 524289, 2, -1114090, 393217, 2, -1114089, 393217, 2, -1114088, 458753, 2, -1114087, 524289, 2, -1114086, 393217, 2, -1114085, 458753, 2, -1114084, 524289, 2, -1114083, 393217, 2, -1114082, 458753, 2, -1114081, 524289, 2, -1114080, 393217, 2, -131041, 393217, 2, -131042, 262145, 2, -131043, 196609, 2, -131044, 393217, 2, -131045, 262145, 2, -131046, 196609, 2, -2359260, 65537, 1, -720890, 196609, 2, -720889, 262145, 2, -458753, 196609, 2, -524288, 262145, 2, -524287, 393217, 2, -524286, 393217, 2, -524285, 196609, 2, -524284, 262145, 2, -589825, 458753, 0, -524289, 458753, 1, -1114105, 196609, 2, -1114104, 262145, 2, -851931, 655361, 3, -786395, 655361, 3, -720859, 655361, 3, -655323, 655361, 3, -786404, 196609, 2, -786403, 262145, 2, -131040, 196609, 2, -131039, 262145, 2, 65564, 196609, 2, 65565, 262145, 2, 65571, 196609, 2, 65572, 262145, 2, -851932, 655361, 3, -851933, 655361, 3, -851934, 655361, 3, -589824, 327681, 2, -589791, 196609, 2, -589790, 262145, 2, -589789, 196609, 2, -589788, 262145, 2, -589787, 655361, 3, -917467, 196609, 2, -917466, 262145, 2, -1179630, 196609, 2, -1179629, 262145, 2, -1245167, 196609, 2, -1245166, 262145, 2, -720862, 1, 0, -655326, 1, 1, -720861, 65537, 0, -655325, 65537, 1, -720860, 131073, 0, -655324, 131073, 1, -851935, 655361, 3, -1245148, 458753, 2, -1245147, 524289, 2, -458723, 196609, 2, -458722, 262145, 2, -851971, 262145, 2, -851970, 393217, 2, -851973, 393217, 2, -851972, 196609, 2, -983044, 589825, 0, -917508, 589825, 1, -983043, 655361, 0, -917507, 655361, 1, -1048581, 524289, 3, -1048578, 589825, 3, -917506, 589825, 4, -917509, 524289, 4, -1048579, 655361, 3, -1048580, 655361, 3, -983045, 655361, 3, -983042, 655361, 3, -1179650, 196609, 2, -1179649, 262145, 2, -917503, 196609, 2, -917502, 262145, 2)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1689265249]
 position = Vector2(21, 13)
@@ -442,7 +443,6 @@ position = Vector2(-229, 281)
 scale = Vector2(1.1, 1.1)
 speed = 130.0
 jump_velocity = -350.0
-death_menu_path = "uid://cbvonxbd7hdsc"
 shoot_delay = 0.3
 
 [node name="portal" type="Area2D" parent="." unique_id=120190611]
@@ -451,7 +451,7 @@ script = ExtResource("5_4djgy")
 next_level_path = "uid://ca3s73ymalttl"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="portal" unique_id=1666102019]
-position = Vector2(215, 179)
+position = Vector2(215.375, 182.5)
 shape = SubResource("RectangleShape2D_wwvhg")
 
 [node name="Area2D" parent="." unique_id=153257505 instance=ExtResource("6_wwvhg")]
@@ -476,7 +476,7 @@ ray_distance = 200.0
 fire_cooldown = 1.5
 
 [node name="enemy2-1" parent="." unique_id=681257156 instance=ExtResource("8_ol703")]
-position = Vector2(200, 75)
+position = Vector2(402, -53)
 bullet_speed = 150.0
 ray_distance = 150.0
 fire_cooldown = 2.0
@@ -539,13 +539,13 @@ limit_right = -110
 limit_bottom = 302
 
 [node name="PortalSpawn" type="Marker2D" parent="." unique_id=1111304317]
-position = Vector2(402, -52)
+position = Vector2(-61, -23)
 
 [node name="Area2D2" parent="." unique_id=567373558 instance=ExtResource("6_wwvhg")]
 position = Vector2(-10, 328)
 
 [node name="enemy12" parent="." unique_id=625482298 instance=ExtResource("8_ol703")]
-position = Vector2(-210, -37)
+position = Vector2(-209, -53)
 bullet_speed = 150.0
 ray_distance = 450.0
 
@@ -565,6 +565,7 @@ position = Vector2(269, 268)
 [node name="enemy 3" parent="." unique_id=1634665403 instance=ExtResource("7_7uxcy")]
 position = Vector2(417, 19)
 chase_speed = 100.0
+ray_distance = 110.0
 
 [node name="enemy15" parent="." unique_id=13344231 instance=ExtResource("9_juvko")]
 position = Vector2(80, 111)
@@ -594,25 +595,25 @@ position = Vector2(-15, 48)
 position = Vector2(-10, 48)
 
 [node name="Area2D10" parent="." unique_id=817463433 instance=ExtResource("13_terop")]
-position = Vector2(370, 47)
+position = Vector2(341, 47)
 
 [node name="Area2D11" parent="." unique_id=583931077 instance=ExtResource("13_terop")]
-position = Vector2(376, 47)
+position = Vector2(349, 47)
 
 [node name="Area2D12" parent="." unique_id=1383845622 instance=ExtResource("13_terop")]
-position = Vector2(382, 47)
+position = Vector2(356, 47)
 
 [node name="Area2D13" parent="." unique_id=354091128 instance=ExtResource("14_wh43f")]
 position = Vector2(-72, 180)
 
 [node name="Area2D14" parent="." unique_id=1734364702 instance=ExtResource("14_wh43f")]
-position = Vector2(-68, -30)
+position = Vector2(14, 34)
 
 [node name="Area2D15" parent="." unique_id=600689239 instance=ExtResource("14_wh43f")]
 position = Vector2(381, 253)
 
 [node name="Area2D16" parent="." unique_id=154097610 instance=ExtResource("14_wh43f")]
-position = Vector2(301, 119)
+position = Vector2(284, 130)
 
 [node name="AnimatableBody2D" parent="." unique_id=761229671 instance=ExtResource("15_ihcxf")]
 position = Vector2(146, 208)
@@ -627,3 +628,21 @@ position = Vector2(50, -18)
 [node name="AnimationPlayer" type="AnimationPlayer" parent="AnimatableBody2D2" unique_id=1771041722]
 libraries/ = SubResource("AnimationLibrary_ysb5q")
 autoplay = &"move"
+
+[node name="portal2" type="Area2D" parent="." unique_id=739158409]
+position = Vector2(-457, -159)
+script = ExtResource("5_4djgy")
+next_level_path = "uid://v6oixiir6fbv"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="portal2" unique_id=2050915768]
+position = Vector2(219.1875, 173.5)
+shape = SubResource("RectangleShape2D_wwvhg")
+
+[node name="Label" type="Label" parent="." unique_id=513874763]
+offset_left = -256.0
+offset_top = -6.0
+offset_right = -213.0
+offset_bottom = 6.0
+theme_override_fonts/font = ExtResource("16_rgqxc")
+theme_override_font_sizes/font_size = 9
+text = "Shortcut"

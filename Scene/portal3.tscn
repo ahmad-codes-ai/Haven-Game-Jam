@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://v6oixiir6fbv"]
+
+[ext_resource type="Texture2D" uid="uid://excxokp6tb0s" path="res://Assets/bg 7.jpg" id="1_x2vu8"]
+[ext_resource type="PackedScene" uid="uid://b45uypghsrwja" path="res://Scene/main charac.tscn" id="2_4ujmn"]
+[ext_resource type="PackedScene" uid="uid://cg14pbbk4h2i2" path="res://Scene/death zone.tscn" id="3_wmivi"]
+[ext_resource type="PackedScene" uid="uid://b6xqxjfsmri15" path="res://Scene/pause.tscn" id="4_bi0hi"]
+
+[node name="Control" type="Control" unique_id=364836103]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 426.0
+offset_bottom = 237.0
+
+[node name="Bg7" type="Sprite2D" parent="." unique_id=1023430320]
+position = Vector2(243, 175.00003)
+scale = Vector2(2.0328126, 0.97187495)
+texture = ExtResource("1_x2vu8")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1810925285]
+position = Vector2(270, 207)
+zoom = Vector2(2, 2)
+limit_bottom = 404
+
+[node name="main charac" parent="." unique_id=2113342608 instance=ExtResource("2_4ujmn")]
+position = Vector2(240, 183)
+speed = 130.0
+jump_velocity = -300.0
+
+[node name="Area2D2" parent="." unique_id=153257505 instance=ExtResource("3_wmivi")]
+position = Vector2(233, 380)
+
+[node name="Area2D3" parent="." unique_id=28613337 instance=ExtResource("3_wmivi")]
+position = Vector2(233, 380)
+
+[node name="CanvasLayer" parent="." unique_id=1308007154 instance=ExtResource("4_bi0hi")]

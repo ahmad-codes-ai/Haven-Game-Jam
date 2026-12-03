@@ -98,7 +98,7 @@ theme_override_fonts/font = ExtResource("1_tfyve")
 theme_override_font_sizes/font_size = 16
 
 [node name="—pngtree—pixelArtTextBoxRed6180789" type="Sprite2D" parent="." unique_id=1146368570]
-position = Vector2(516, 152)
+position = Vector2(539, 152)
 scale = Vector2(1.0928143, 0.96564883)
 texture = ExtResource("6_3cih5")
 region_enabled = true
@@ -111,9 +111,9 @@ texture = ExtResource("7_ccw4v")
 
 [node name="Label2" type="Label" parent="." unique_id=1846967686]
 layout_mode = 0
-offset_left = 303.0
+offset_left = 328.0
 offset_top = 90.0
-offset_right = 716.0
+offset_right = 741.0
 offset_bottom = 221.0
 theme_override_colors/font_color = Color(0.6451053, 0.3136741, 0.43424702, 1)
 theme_override_fonts/font = ExtResource("1_tfyve")
