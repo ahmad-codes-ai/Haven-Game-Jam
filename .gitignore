@@ -1,4 +1,13 @@
 # Godot 4+ specific ignores
 .godot/
-/android/
-addons/godot_super-wakatime/
+*.translation
+export.cfg
+export_presets.cfg
+
+# Editor / plugin / OS noise
+.DS_Store
+Thumbs.db
+*.wakatime*
+.wakatime*
+# Godot addons
+addons/
