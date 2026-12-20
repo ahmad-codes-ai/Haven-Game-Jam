@@ -239,15 +239,18 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ql73s"]
-size = Vector2(10, 14)
+size = Vector2(9, 14)
 
 [node name="main charac" type="CharacterBody2D" unique_id=2113342608]
 position = Vector2(15, 5)
 script = ExtResource("1_t7x12")
 max_health = 6
 death_menu_path = "uid://dj1s60w7fkefr"
+spawn_indicator_duration = 2.0
+spawn_glow_color = Color(0.15401325, 0.25042066, 0.65552074, 1)
+spawn_arrow_bob_height = 3.0
+spawn_arrow_bob_speed = 4.0
 bullet_scene = ExtResource("2_p1wqr")
-muzzle_aim_y_scale = 20.0
 pause_menu_scene = ExtResource("3_61bp3")
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1250138460]
@@ -260,11 +263,11 @@ frame = 4
 frame_progress = 0.98565793
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1509641254]
-position = Vector2(-13, -9)
+position = Vector2(-13.5, -9)
 shape = SubResource("RectangleShape2D_ql73s")
 
 [node name="GunMuzzle" type="Marker2D" parent="." unique_id=2146359285]
-position = Vector2(-10, -13)
+position = Vector2(-6, -13)
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1283924613]
 
@@ -305,3 +308,12 @@ theme_override_colors/font_color = Color(0.3096429, 0.6378774, 0.61895406, 1)
 theme_override_fonts/font = ExtResource("6_xftfx")
 theme_override_font_sizes/font_size = 64
 text = "Created by Umer,Ahmad,Hanan."
+
+[node name="SpawnArrow" type="Node2D" parent="." unique_id=1361510551]
+
+[node name="Polygon2D" type="Polygon2D" parent="SpawnArrow" unique_id=1383506789]
+position = Vector2(6.3785853, -23.451696)
+scale = Vector2(0.16313331, 0.12116703)
+color = Color(0.1606912, 0.415118, 0.102088474, 1)
+polygon = PackedVector2Array(-131.59998, 3.2000046, -115.599976, 52.799995, -100.399994, 0.80000305, -100.58375, -78.80281, -131.59998, -78.80281)
+uv = PackedVector2Array(-131.59998, 3.2000046, -115.599976, 27.199997, -97.19998, 0.80000305, -96.399994, -51.999996, -134.79999, -51.999996)

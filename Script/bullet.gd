@@ -19,6 +19,7 @@ var is_enemy_bullet: bool = false
 var bounce_count: int = 0
 var has_bounced: bool = false
 var shooter: Node2D = null
+var _last_hit_body: Node2D = null
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
@@ -45,22 +46,33 @@ func _update_visual_orientation() -> void:
 		sprite.flip_v = direction.x < 0.0
 
 func _on_body_entered(body: Node2D) -> void:
+	if body == null:
+		return
+
+	# Never self-damage on initial shot
 	if body == shooter and not has_bounced:
 		return
 
+	# Prevent immediate double-hits on the exact same body right after bouncing
+	if body == _last_hit_body and has_bounced:
+		return
+
 	if body.is_in_group("enemy"):
-		if body.has_method("take_damage"):
-			body.take_damage(damage)
-		else:
-			body.queue_free()
-		_try_bounce(body)
-	elif body is CharacterBody2D:
-		# Non-enemy characters (e.g. the player) only get hurt by bounced bullets
-		if has_bounced:
+		if not is_enemy_bullet:
 			if body.has_method("take_damage"):
 				body.take_damage(damage)
-			queue_free()
+			else:
+				body.queue_free()
+		_last_hit_body = body
+		_try_bounce(body)
+	elif body is CharacterBody2D:
+		# Only hurt the player if this is an enemy shot or a bounced ricochet
+		if is_enemy_bullet or has_bounced:
+			if body.has_method("take_damage"):
+				body.take_damage(damage)
+		queue_free()
 	else:
+		_last_hit_body = body
 		_try_bounce(body)
 
 func _try_bounce(body: Node2D) -> void:
@@ -100,4 +112,4 @@ func _try_bounce(body: Node2D) -> void:
 		next_dir = -direction
 
 	direction = next_dir
-	global_position += direction * 12.0
+	global_position += direction * 16.0

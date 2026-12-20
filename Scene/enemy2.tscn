@@ -4,16 +4,19 @@
 [ext_resource type="Texture2D" uid="uid://bcnu6xcawsrxf" path="res://Assets/enemy2.png" id="1_r238g"]
 [ext_resource type="PackedScene" uid="uid://cua8135xrd35j" path="res://Scene/bullet.tscn" id="2_fkhb3"]
 [ext_resource type="AudioStream" uid="uid://dmtbh33fn2mk2" path="res://Assets/laser3 - Copy.ogg" id="3_x2mw6"]
+[ext_resource type="PackedScene" uid="uid://b2o7x47y1hpuy" path="res://Scene/arrow.tscn" id="4_v8gr7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v2o78"]
 size = Vector2(15.25, 20.5)
 
 [node name="enemy2" type="CharacterBody2D" unique_id=694153191]
-position = Vector2(1, -13)
+position = Vector2(0, -13)
 script = ExtResource("1_4w621")
 bullet_scene = ExtResource("2_fkhb3")
 bullet_speed = 250.0
 shoot_sound = ExtResource("3_x2mw6")
+alert_arrow_scene = ExtResource("4_v8gr7")
+alert_offset_y = -18.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1980709910]
 position = Vector2(1.5000007, 2.7500005)
@@ -29,4 +32,4 @@ position = Vector2(0, 2)
 target_position = Vector2(87, 0)
 
 [node name="GunMuzzle" type="Marker2D" parent="." unique_id=1795331522]
-position = Vector2(7, 3)
+position = Vector2(13, 3)

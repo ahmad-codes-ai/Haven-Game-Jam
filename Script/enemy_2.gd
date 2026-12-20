@@ -13,6 +13,11 @@ extends CharacterBody2D
 @export var flash_duration: float = 0.12
 @export var shoot_sound: AudioStream
 
+@export_group("Alert Indicator")
+@export var alert_arrow_scene: PackedScene
+@export var alert_duration: float = 1.0
+@export var alert_offset_y: float = -36.0
+
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var raycast: RayCast2D = $RayCast2D
 @onready var muzzle: Marker2D = $GunMuzzle
@@ -24,6 +29,8 @@ var has_seen_player: bool = false
 var target_player: Node2D = null
 var _flash_tween: Tween
 var _shoot_player: AudioStreamPlayer2D
+var _alert_instance: Node2D = null
+var _alert_timer: float = 0.0
 
 func _ready() -> void:
 	add_to_group("enemy")
@@ -42,6 +49,7 @@ func take_damage(amount: int = 1) -> void:
 	_flash_grey()
 	if health <= 0:
 		ScoreManager.add_score(score_value)
+		_clear_alert_arrow()
 		queue_free()
 
 func _flash_grey() -> void:
@@ -51,17 +59,55 @@ func _flash_grey() -> void:
 	_flash_tween = create_tween()
 	_flash_tween.tween_property(sprite, "modulate", Color.WHITE, flash_duration)
 
+func _show_alert_arrow() -> void:
+	if alert_arrow_scene == null:
+		return
+
+	_alert_timer = alert_duration
+	if is_instance_valid(_alert_instance):
+		_alert_instance.visible = true
+		return
+
+	var arrow := alert_arrow_scene.instantiate() as Node2D
+	if arrow == null:
+		return
+
+	add_child(arrow)
+	arrow.position = Vector2(0.0, alert_offset_y)
+	_alert_instance = arrow
+
+func _clear_alert_arrow() -> void:
+	_alert_timer = 0.0
+	if is_instance_valid(_alert_instance):
+		_alert_instance.queue_free()
+	_alert_instance = null
+
+func _update_alert_arrow(delta: float) -> void:
+	if _alert_timer <= 0.0:
+		return
+
+	_alert_timer = maxf(0.0, _alert_timer - delta)
+	if is_instance_valid(_alert_instance):
+		_alert_instance.position = Vector2(0.0, alert_offset_y)
+	if _alert_timer <= 0.0:
+		_clear_alert_arrow()
+
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y += gravity * delta
 	if shoot_timer > 0.0:
 		shoot_timer -= delta
 
+	_update_alert_arrow(delta)
+
 	if raycast.is_colliding():
 		var collider: Object = raycast.get_collider()
 		if collider is CharacterBody2D and not collider.is_in_group("enemy"):
+			var spotted_first_time: bool = (not has_seen_player) or (target_player != collider)
 			has_seen_player = true
 			target_player = collider as Node2D
+			if spotted_first_time:
+				_show_alert_arrow()
 			if shoot_timer <= 0.0:
 				shoot()
 				shoot_timer = fire_cooldown

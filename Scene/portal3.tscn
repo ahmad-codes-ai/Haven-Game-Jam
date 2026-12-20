@@ -33,3 +33,4 @@ position = Vector2(233, 380)
 position = Vector2(233, 380)
 
 [node name="CanvasLayer" parent="." unique_id=1308007154 instance=ExtResource("4_bi0hi")]
+visible = false

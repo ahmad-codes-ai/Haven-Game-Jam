@@ -2,9 +2,10 @@
 
 [ext_resource type="Script" uid="uid://qpi3376ymov0" path="res://Script/enemy_4.gd" id="1_ru6gd"]
 [ext_resource type="Texture2D" uid="uid://1tlfp1caanrp" path="res://Assets/enemy4.png" id="1_xhj7k"]
+[ext_resource type="PackedScene" uid="uid://b2o7x47y1hpuy" path="res://Scene/arrow.tscn" id="2_f8krf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ql73s"]
-size = Vector2(16, 13)
+size = Vector2(16, 8)
 
 [node name="enemy4" type="CharacterBody2D" unique_id=1694631858]
 script = ExtResource("1_ru6gd")
@@ -12,6 +13,8 @@ max_health = 1
 fly_speed = 130.0
 acceleration = 5.0
 lose_sight_distance = 90.0
+alert_arrow_scene = ExtResource("2_f8krf")
+alert_offset_y = -11.0
 metadata/_edit_horizontal_guides_ = [-13.0]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=556836908]
@@ -20,7 +23,7 @@ scale = Vector2(1.6, 1.8571428)
 texture = ExtResource("1_xhj7k")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1532208998]
-position = Vector2(2, 2.5)
+position = Vector2(2, 5)
 shape = SubResource("RectangleShape2D_ql73s")
 
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=1418646123]

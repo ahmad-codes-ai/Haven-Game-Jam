@@ -20,6 +20,13 @@ extends CharacterBody2D
 @export var flash_color: Color = Color(0.45, 0.45, 0.45, 1.0)
 @export var flash_duration: float = 0.12
 
+@export_group("Alert Indicator")
+@export var alert_arrow_scene: PackedScene
+@export var alert_duration: float = 1.0
+@export var alert_offset_y: float = -36.0
+@export var alert_offset_left_x: float = -12.0
+@export var alert_offset_right_x: float = 12.0
+
 @onready var sprite: Sprite2D = $Sprite2D
 
 var start_position: Vector2
@@ -32,6 +39,8 @@ var health: int
 var _flash_tween: Tween
 var _contact_timer: float = 0.0
 var _roam_timer: float = 0.0
+var _alert_instance: Node2D = null
+var _alert_timer: float = 0.0
 
 func _ready() -> void:
 	add_to_group("enemy")
@@ -49,6 +58,7 @@ func take_damage(amount: int = 1) -> void:
 	if health <= 0:
 		if _flash_tween and _flash_tween.is_valid():
 			_flash_tween.kill()
+		_clear_alert_arrow()
 		ScoreManager.add_score(score_value)
 		queue_free()
 		return
@@ -69,17 +79,60 @@ func _forget_target() -> void:
 	target_player = null
 	pick_new_roam_target()
 
+func _get_alert_offset() -> Vector2:
+	var offset_x: float = alert_offset_right_x if facing_dir >= 0 else alert_offset_left_x
+	return Vector2(offset_x, alert_offset_y)
+
+func _show_alert_arrow() -> void:
+	if alert_arrow_scene == null:
+		return
+
+	_alert_timer = alert_duration
+	if is_instance_valid(_alert_instance):
+		_alert_instance.visible = true
+		_alert_instance.position = _get_alert_offset()
+		return
+
+	var arrow := alert_arrow_scene.instantiate() as Node2D
+	if arrow == null:
+		return
+
+	add_child(arrow)
+	arrow.position = _get_alert_offset()
+	_alert_instance = arrow
+
+func _clear_alert_arrow() -> void:
+	_alert_timer = 0.0
+	if is_instance_valid(_alert_instance):
+		_alert_instance.queue_free()
+	_alert_instance = null
+
+func _update_alert_arrow(delta: float) -> void:
+	if _alert_timer <= 0.0:
+		return
+
+	_alert_timer = maxf(0.0, _alert_timer - delta)
+	if is_instance_valid(_alert_instance):
+		_alert_instance.position = _get_alert_offset()
+	if _alert_timer <= 0.0:
+		_clear_alert_arrow()
+
 func _physics_process(delta: float) -> void:
 	if _contact_timer > 0.0:
 		_contact_timer = maxf(0.0, _contact_timer - delta)
+
+	_update_alert_arrow(delta)
 
 	if not is_chasing:
 		for ray in raycasts:
 			if ray.is_colliding():
 				var collider: Object = ray.get_collider()
 				if collider is CharacterBody2D and not collider.is_in_group("enemy"):
+					var spotted_first_time: bool = (not is_chasing) or (target_player != collider)
 					is_chasing = true
 					target_player = collider as Node2D
+					if spotted_first_time:
+						_show_alert_arrow()
 					break
 
 	if is_chasing:
@@ -139,3 +192,5 @@ func update_facing(dir_x: float) -> void:
 		for ray in raycasts:
 			ray.target_position.x = absf(ray.target_position.x) * facing_dir
 			ray.position.x = absf(ray.position.x) * facing_dir
+		if is_instance_valid(_alert_instance):
+			_alert_instance.position = _get_alert_offset()

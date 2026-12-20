@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cg14pbbk4h2i2"]
 
-[ext_resource type="Script" uid="uid://dhxm0d6innf4o" path="res://script/deathzone.gd" id="1_0proc"]
+[ext_resource type="Script" uid="uid://dhxm0d6innf4o" path="res://Script/deathzone.gd" id="1_0proc"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ql73s"]
 

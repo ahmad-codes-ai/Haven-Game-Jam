@@ -6,7 +6,21 @@ extends CharacterBody2D
 @export var spike_flash_color: Color = Color(0.45, 0.45, 0.45, 1.0)
 @export var speed: float = 300.0
 @export var jump_velocity: float = -400.0
+@export var jump_cut_multiplier: float = 0.5
+@export var coyote_time: float = 0.12
+@export var jump_buffer_time: float = 0.12
+@export var apex_gravity_scale: float = 0.55
+@export var apex_velocity_threshold: float = 90.0
+@export var air_accel_multiplier: float = 0.85
+@export var air_decel_multiplier: float = 0.75
+@export var air_turn_multiplier: float = 1.15
 @export_file("*.tscn") var death_menu_path: String
+
+@export_group("Spawn Indicator")
+@export var spawn_indicator_duration: float = 3.0
+@export var spawn_glow_color: Color = Color(1.0, 0.84, 0.15, 1.0)
+@export var spawn_arrow_bob_height: float = 6.0
+@export var spawn_arrow_bob_speed: float = 8.0
 
 @export_group("Weapon & Magazine")
 @export var bullet_scene: PackedScene
@@ -15,9 +29,7 @@ extends CharacterBody2D
 @export var reload_time: float = 1.2
 @export var auto_reload: bool = true
 @export var shoot_delay: float = 0.2
-@export var right_drop_y: float = 4.0
-@export var left_shift_x: float = -6.0
-@export var muzzle_aim_y_scale: float = 8.0
+@export var muzzle_forward_offset: float = 12.0
 
 @export_group("Pause Menu")
 @export var pause_menu_scene: PackedScene
@@ -28,6 +40,7 @@ extends CharacterBody2D
 @onready var score_label: Label = $HUD/ScoreLabel
 @onready var health_label: Label = $HUD/HealthLabel
 @onready var shoot_sound: AudioStreamPlayer = get_node_or_null("ShootSound")
+@onready var spawn_arrow: Node2D = get_node_or_null("SpawnArrow")
 
 var gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity")
 var health: int
@@ -39,6 +52,10 @@ var is_firing_delay: bool = false
 var is_dead: bool = false
 var is_playing_action: bool = false
 var invincible_timer: float = 0.0
+var spawn_indicator_timer: float = 0.0
+var spawn_arrow_base_y: float = 0.0
+var coyote_timer: float = 0.0
+var jump_buffer_timer: float = 0.0
 var facing_direction: int = 1
 var muzzle_offset_x: float
 var base_muzzle_y: float
@@ -56,6 +73,12 @@ func _ready() -> void:
 	update_health_ui()
 	update_ammo_ui()
 
+	if spawn_arrow != null:
+		spawn_arrow_base_y = spawn_arrow.position.y
+		spawn_arrow.visible = false
+
+	start_spawn_indicator()
+
 	if pause_menu_scene != null:
 		pause_menu_instance = pause_menu_scene.instantiate()
 		get_tree().current_scene.call_deferred("add_child", pause_menu_instance)
@@ -71,18 +94,24 @@ func _ready() -> void:
 	sprite.animation_finished.connect(_on_animation_finished)
 	sprite.play("idle")
 
-func _physics_process(delta: float) -> void:
-	if get_tree().paused:
-		return
+func start_spawn_indicator(duration: float = -1.0) -> void:
+	var length: float = spawn_indicator_duration if duration < 0.0 else duration
+	spawn_indicator_timer = length
+	if spawn_arrow != null and length > 0.0:
+		spawn_arrow.visible = true
 
-	# Dead: let the body fall to the ground instead of freezing in mid-air
-	if is_dead:
-		if not is_on_floor():
-			velocity.y += gravity * delta
-		velocity.x = 0.0
-		move_and_slide()
-		return
+func _update_spawn_visuals(delta: float) -> void:
+	if spawn_indicator_timer > 0.0:
+		spawn_indicator_timer = maxf(spawn_indicator_timer - delta, 0.0)
+		if spawn_arrow != null:
+			spawn_arrow.visible = true
+			var elapsed: float = spawn_indicator_duration - spawn_indicator_timer
+			spawn_arrow.position.y = spawn_arrow_base_y - absf(sin(elapsed * spawn_arrow_bob_speed)) * spawn_arrow_bob_height
+		if spawn_indicator_timer <= 0.0 and spawn_arrow != null:
+			spawn_arrow.visible = false
+			spawn_arrow.position.y = spawn_arrow_base_y
 
+	# Damage / invincibility flash takes priority while active
 	if invincible_timer > 0.0:
 		invincible_timer -= delta
 		var is_dim: bool = fmod(invincible_timer, 0.2) > 0.1
@@ -90,18 +119,74 @@ func _physics_process(delta: float) -> void:
 		base_col.a = 0.6 if is_dim else 1.0
 		sprite.modulate = base_col
 		if invincible_timer <= 0.0:
-			sprite.modulate = Color.WHITE
+			sprite.modulate = spawn_glow_color if spawn_indicator_timer > 0.0 else Color.WHITE
+	elif spawn_indicator_timer > 0.0:
+		# Gentle gold pulse
+		var pulse: float = 0.75 + 0.25 * sin(Time.get_ticks_msec() * 0.012)
+		sprite.modulate = Color.WHITE.lerp(spawn_glow_color, pulse)
+	else:
+		sprite.modulate = Color.WHITE
 
-	if not is_on_floor():
-		velocity.y += gravity * delta
+func _physics_process(delta: float) -> void:
+	if get_tree().paused:
+		return
 
-	if Input.is_action_just_pressed("jump") and is_on_floor():
+	# Dead: let the body fall to the ground instead of freezing in mid-air
+	if is_dead:
+		spawn_indicator_timer = 0.0
+		if spawn_arrow != null:
+			spawn_arrow.visible = false
+		if not is_on_floor():
+			velocity.y += gravity * delta
+		velocity.x = 0.0
+		move_and_slide()
+		return
+
+	_update_spawn_visuals(delta)
+
+	var was_on_floor: bool = is_on_floor()
+
+	# Coyote time: track how long since leaving ground
+	if was_on_floor:
+		coyote_timer = coyote_time
+	else:
+		coyote_timer = maxf(coyote_timer - delta, 0.0)
+
+	# Jump buffer: remember jump press slightly before touching ground / coyote window
+	if Input.is_action_just_pressed("jump"):
+		jump_buffer_timer = jump_buffer_time
+	else:
+		jump_buffer_timer = maxf(jump_buffer_timer - delta, 0.0)
+
+	# Execute buffered jump if grounded or within coyote window
+	if jump_buffer_timer > 0.0 and coyote_timer > 0.0:
 		velocity.y = jump_velocity
+		coyote_timer = 0.0
+		jump_buffer_timer = 0.0
+
+	# Variable jump height: cut upward velocity early when releasing jump
+	if Input.is_action_just_released("jump") and velocity.y < 0.0:
+		velocity.y *= jump_cut_multiplier
+
+	# Gravity with apex hang time near the top of the jump arc
+	if not is_on_floor():
+		var current_gravity: float = gravity
+		if absf(velocity.y) <= apex_velocity_threshold:
+			current_gravity *= apex_gravity_scale
+		velocity.y += current_gravity * delta
 
 	var direction: float = Input.get_axis("left", "right")
 
+	# Responsive ground & air movement
 	if direction != 0.0:
-		velocity.x = direction * speed
+		var target_vx: float = direction * speed
+		if is_on_floor():
+			velocity.x = target_vx
+		else:
+			var is_reversing: bool = signf(velocity.x) != 0.0 and signf(velocity.x) != signf(direction)
+			var mult: float = air_turn_multiplier if is_reversing else air_accel_multiplier
+			velocity.x = move_toward(velocity.x, target_vx, speed * mult * delta * 12.0)
+
 		# While a shot is being fired, keep facing the aim side so the
 		# sprite doesn't flip back and forth between aim and run direction
 		if not is_firing_delay:
@@ -109,7 +194,10 @@ func _physics_process(delta: float) -> void:
 			sprite.flip_h = (facing_direction < 0)
 			muzzle.position.x = muzzle_offset_x * facing_direction
 	else:
-		velocity.x = move_toward(velocity.x, 0.0, speed)
+		if is_on_floor():
+			velocity.x = move_toward(velocity.x, 0.0, speed)
+		else:
+			velocity.x = move_toward(velocity.x, 0.0, speed * air_decel_multiplier * delta * 10.0)
 
 	if InputMap.has_action("reload") and Input.is_action_just_pressed("reload"):
 		if not needs_ammo_pickup and not is_reloading and not is_firing_delay and current_bullets < max_bullets:
@@ -127,7 +215,7 @@ func _update_muzzle_for_aim(aim_dir: Vector2) -> void:
 		facing_direction = int(aim_side)
 		sprite.flip_h = (facing_direction < 0)
 		muzzle.position.x = muzzle_offset_x * facing_direction
-	muzzle.position.y = base_muzzle_y + (aim_dir.y * muzzle_aim_y_scale)
+	muzzle.position.y = base_muzzle_y
 
 func update_movement_animation(direction: float) -> void:
 	if is_dead or is_playing_action:
@@ -208,8 +296,9 @@ func shoot() -> void:
 
 	is_firing_delay = true
 
-	var aim_vec: Vector2 = get_global_mouse_position() - muzzle.global_position
-	var aim_direction: Vector2 = aim_vec.normalized() if aim_vec != Vector2.ZERO else Vector2(float(facing_direction), 0.0)
+	var mouse_pos: Vector2 = get_global_mouse_position()
+	var aim_vec: Vector2 = mouse_pos - muzzle.global_position
+	var aim_direction: Vector2 = aim_vec.normalized() if aim_vec.length_squared() > 0.0001 else Vector2(float(facing_direction), 0.0)
 	_update_muzzle_for_aim(aim_direction)
 
 	is_playing_action = true
@@ -232,20 +321,15 @@ func shoot() -> void:
 	if shoot_sound != null:
 		shoot_sound.play()
 
-	aim_vec = get_global_mouse_position() - muzzle.global_position
-	if aim_vec != Vector2.ZERO:
+	mouse_pos = get_global_mouse_position()
+	aim_vec = mouse_pos - muzzle.global_position
+	if aim_vec.length_squared() > 0.0001:
 		aim_direction = aim_vec.normalized()
 	_update_muzzle_for_aim(aim_direction)
 
-	var spawn_pos: Vector2 = muzzle.global_position
-	if facing_direction > 0:
-		spawn_pos.y += right_drop_y
-	else:
-		spawn_pos.x += left_shift_x
-
 	var bullet := bullet_scene.instantiate() as Bullet
 	get_tree().current_scene.add_child(bullet)
-	bullet.global_position = spawn_pos
+	bullet.global_position = muzzle.global_position + aim_direction * muzzle_forward_offset
 	bullet.direction = aim_direction
 	bullet.shooter = self
 

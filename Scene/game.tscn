@@ -395,9 +395,7 @@ fire_cooldown = 3.0
 [node name="enemy3" parent="." unique_id=1968063297 instance=ExtResource("7_h8jt7")]
 position = Vector2(-28.999998, -11.000001)
 move_speed = 70.0
-jump_trigger_distance = 80.0
 jump_horizontal_speed = 200.0
-jump_vertical_velocity = -140.0
 ray_distance = 60.0
 
 [node name="Area2D" parent="." unique_id=153257505 instance=ExtResource("8_sagxc")]
@@ -405,11 +403,9 @@ position = Vector2(44, 109)
 
 [node name="enemy4" parent="." unique_id=1694631858 instance=ExtResource("9_8f6ah")]
 position = Vector2(-5, -56)
-fly_speed = 130.0
 
 [node name="enemy5" parent="." unique_id=265125776 instance=ExtResource("9_8f6ah")]
 position = Vector2(181, -63)
-fly_speed = 130.0
 
 [node name="portal" type="Area2D" parent="." unique_id=1127609665]
 position = Vector2(76, -47)
@@ -424,9 +420,7 @@ shape = SubResource("RectangleShape2D_ql73s")
 position = Vector2(209, 37.000008)
 facing_direction = -1
 move_speed = 70.0
-jump_trigger_distance = 80.0
 jump_horizontal_speed = 200.0
-jump_vertical_velocity = -140.0
 ray_distance = 60.0
 
 [node name="CanvasLayer" parent="." unique_id=1308007154 instance=ExtResource("11_c6b8m")]

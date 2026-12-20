@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dpe7qjh60x1a1" path="res://Script/enemy_1.gd" id="1_2fyd8"]
 [ext_resource type="Texture2D" uid="uid://c27ga5bk63tt4" path="res://Assets/asset1.png" id="1_v2o78"]
+[ext_resource type="PackedScene" uid="uid://b2o7x47y1hpuy" path="res://Scene/arrow.tscn" id="2_awr48"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2fyd8"]
 radius = 12.0
@@ -15,6 +16,8 @@ position = Vector2(13, -3)
 script = ExtResource("1_2fyd8")
 facing_direction = -1
 score_value = 130
+alert_arrow_scene = ExtResource("2_awr48")
+alert_offset_y = -24.0
 
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=265394651]
 position = Vector2(0.9999995, 6)
